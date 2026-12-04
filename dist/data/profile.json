@@ -1,7 +1,23 @@
 {
   "brand": "DYG.",
-  "demo": true,
-  "email": "hello@example.com",
+  "demo": false,
+  "name": {
+    "zh": "设计有逻辑，\\n表达有个性。",
+    "en": "Clear thinking.\\nDistinct expression."
+  },
+  "bio": {
+    "zh": "你好，我是 DYG，一名探索多种媒介的独立视觉创作者。我相信好的设计始于一个准确的问题，在理性与直觉之间，找到恰到好处的表达。",
+    "en": "Hello, I’m DYG, an independent visual creator working across mediums. I believe good design starts with the right question, finding its voice somewhere between reason and intuition."
+  },
+  "bioTwo": {
+    "zh": "从品牌的第一印象，到产品的一束光，再到屏幕上的一次交互，我关心细节，更关心设计如何被理解与感受。",
+    "en": "From a brand’s first impression to light on an object and an interaction on screen, I care about the details — and how design is understood and felt."
+  },
+  "services": {
+    "zh": "品牌视觉 / 产品可视化 / 动态影像\\n数字体验 / AI 创意探索",
+    "en": "Visual identity / Product visualization / Motion\\nDigital experiences / AI exploration"
+  },
+  "email": "wengond@gmail.com",
   "socials": [
     {
       "name": "Behance",

@@ -65,6 +65,9 @@ function renderProfile() {
     a.textContent = `${s.name}${s.demo ? ` (${t('example')})` : ''}`; $('#social-links').append(a);
   });
   if (profile.bio) $('.about-copy > [data-i18n="aboutBody"]').textContent = local(profile.bio);
+  if (profile.bioTwo) $('.about-copy > [data-i18n="aboutBodyTwo"]').textContent = local(profile.bioTwo);
+  if (profile.services) $('[data-i18n="services"]').innerHTML = local(profile.services).replaceAll(' / ',' /<wbr> ').replaceAll('\n','<br>');
+  if (profile.name) $('.about-copy > [data-i18n="aboutTitle"]').innerHTML = esc(profile.name).replaceAll('\n','<br>');
   $('[data-i18n="profileNotice"]').hidden = !profile.demo;
   $('[data-i18n="emailNotice"]').hidden = !profile.demo;
 }
