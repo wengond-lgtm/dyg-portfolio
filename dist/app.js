@@ -12,9 +12,11 @@ let category = 'all', subcategory = 'all', tag = 'all', featuredOnly = true, vis
 const dialog = $('#project-dialog');
 const t = key => messages[lang][key] ?? messages.en[key] ?? key;
 const local = value => localized(value, lang, () => { missingTranslation = true; });
+const assetBase = window.__ASSET_BASE__ || '';
+const asset = path => assetBase + path;
 const persist = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const pad = n => String(n).padStart(2, '0');
-const icon = name => `<svg aria-hidden="true"><use href="assets/icons.svg#${name}"></use></svg>`;
+const icon = name => `<svg aria-hidden="true"><use href="#${name}"></use></svg>`;
 function notify(message) {
   const node = $('#toast'); (dialog.open ? dialog : document.body).append(node); node.textContent = message; node.classList.add('visible'); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => node.classList.remove('visible'), 4000);
@@ -93,7 +95,7 @@ async function renderProjects(animate=true) {
   grid.innerHTML = visibleProjects.map((p,i) => {
     const name = local(p.title), cat = categories.find(c=>c.id===p.category)?.[lang] || p.category;
     const label = p.subcategory ? t(p.subcategory) : cat;
-    const cover = safeUrl(p.cover,{local:true}) || 'assets/og.webp';
+    const cover = safeUrl(p.cover,{local:true}) || asset('assets/og.webp');
     return `<article class="project-card" data-kind="${p.category}"><button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}"><div class="project-image"><img src="${esc(cover)}"${p.coverSmall ? ` srcset="${esc(p.coverSmall)} 640w, ${esc(cover)} 1400w" sizes="(max-width:480px) calc(100vw - 48px), (max-width:760px) 44vw, 52vw"`:''} width="${p.coverWidth||1400}" height="${p.coverHeight||1000}" alt="${esc(local(p.coverAlt || p.title))}" loading="lazy" decoding="async"><span class="card-topline"><span>${pad(projects.indexOf(p)+1)} / ${esc(p.code || cat.toUpperCase())}</span><span>© ${p.year}</span></span><span class="card-hover-title">${esc(name)} · ${esc(cat)} · ${p.year}</span><span class="card-open" aria-hidden="true">+</span>${p.videoUrl?`<span class="video-indicator">${icon('play')}</span>`:''}</div><div class="card-caption"><div><h3>${esc(name)}</h3><p>${esc(label)}${p.tags[0]?' / '+esc(tags[p.tags[0]]?.[lang]||p.tags[0]):''}</p></div><span class="card-year">${p.year}</span></div></button></article>`;
   }).join('');
   grid.setAttribute('aria-busy','false'); grid.classList.remove('filtering');
@@ -206,6 +208,11 @@ function observeReveals(){if(!motion.matches)$$('.reveal').forEach(el=>{el.class
 async function init(){
   updateInterface();
   try{
+    if (window.__PORTFOLIO_DATA__) {
+      projects = window.__PORTFOLIO_DATA__.projects;
+      profile = window.__PORTFOLIO_DATA__.profile;
+      updateInterface(); await renderProjects(false); observeReveals(); syncHash(); return;
+    }
     const [data,config]=await Promise.all([fetch('data/projects.json').then(r=>{if(!r.ok)throw Error('projects');return r.json();}),fetch('data/profile.json').then(r=>{if(!r.ok)throw Error('profile');return r.json();})]);
     projects=data;profile=config;updateInterface();await renderProjects(false);observeReveals();syncHash();
   }catch{

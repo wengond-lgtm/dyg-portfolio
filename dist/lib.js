@@ -18,7 +18,7 @@ export function filterProjects(projects, { category='all', subcategory='all', ta
 export function safeUrl(value, { local=false }={}) {
   if (!value || typeof value !== 'string') return null;
   if (/^https?:\/\//i.test(value)) return value;
-  if (local && /^(assets|data)\/[a-z\d_./-]+$/i.test(value) && !value.includes('..')) return value;
+  if (local && /^(assets|dist\/assets|data)\/[a-z\d_./-]+$/i.test(value) && !value.includes('..')) return value;
   return null;
 }
 export function parseProjectHash(hash) {
