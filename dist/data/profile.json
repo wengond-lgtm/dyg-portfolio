@@ -1,0 +1,17 @@
+{
+  "brand": "DYG.",
+  "demo": true,
+  "email": "hello@example.com",
+  "socials": [
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/",
+      "demo": true
+    },
+    {
+      "name": "Dribbble",
+      "url": "https://dribbble.com/",
+      "demo": true
+    }
+  ]
+}

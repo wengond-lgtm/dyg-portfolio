@@ -1,0 +1,6 @@
+node_modules/
+artifacts/
+outputs/
+*.tar.gz
+.DS_Store
+.openai/local/

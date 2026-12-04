@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dyg-portfolio-studio.flutteringthyme2.chatgpt.site/sitemap.xml
