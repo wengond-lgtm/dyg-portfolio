@@ -23,3 +23,9 @@
 .social-links a{min-height:44px}
 @media(max-width:760px){.theme-toggle{width:44px;height:44px}}
 @media(max-width:480px){.hero h1{font-size:18.2vw;letter-spacing:-.07em;line-height:.94}.hero-flower{font-size:.85em}.hero-bottom{padding-top:6px}.about-art .monogram{font-size:66vw}}
+/* On small screens, keep the status strip in document flow so it never covers filters or project content. */
+@media(max-width:760px){.site-footer{padding-bottom:28px}.bottom-status{position:static;left:auto;right:auto;bottom:auto;padding:12px var(--gutter);}}
+/* Keep the bilingual type hierarchy and image framing consistent across platforms. */
+body{font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.about-copy h2{font-family:"Space Grotesk",Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-weight:600;line-height:1.24;letter-spacing:-.035em}
+.project-image{border:1px solid var(--line)}
