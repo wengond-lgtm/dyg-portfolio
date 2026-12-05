@@ -27,7 +27,6 @@ const standalone=html
   .replaceAll('assets/icons.svg#',' #')
   .replace('</head>',`<style>@font-face{font-family:Space Grotesk;src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2');font-style:normal;font-weight:300 700;font-display:swap}</style></head>`)
   .replace('<script type="module" src="app.js"></script>',`<script>window.__ASSET_BASE__='dist/';window.__PORTFOLIO_DATA__=${encoded};</script><script defer src="dist/file-preview.js"></script>`)
-  .replaceAll('assets/og.webp','dist/assets/og.webp')
   .replace('</body>',`${symbols.replace('<svg xmlns="http://www.w3.org/2000/svg"><defs>','<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>').replace('</defs>\n</svg>','</defs></svg>')}\n</body>`);
 await writeFile(resolve(root,'index.html'),standalone,'utf8');
 console.log('Updated index.html. Open it directly in your browser to preview the latest JSON content.');
