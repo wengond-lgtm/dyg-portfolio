@@ -8,7 +8,7 @@
   </script>
   <title>DYG. — 独立视觉设计师 · 个人作品集</title>
   <meta name="description" content="DYG. 独立视觉设计作品集。探索平面设计、3D 渲染、动态影像、网站设计与 AI 视觉的交汇。当前作品为概念演示。">
-  <meta name="theme-color" content="#f6f6f2">
+  <meta name="theme-color" content="#f8f8f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DYG. — Ideas into impact.">
   <meta property="og:description" content="Independent visual design. Identity, objects, motion, digital & new possibilities.">
@@ -19,49 +19,91 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
-  <aside class="side-rail" aria-label="Section navigation">
-    <a class="rail-mark" href="#home" aria-label="DYG home">d.</a>
-    <span class="rail-caption" data-i18n="rail">独立思考 · 持续创造</span>
-    <nav><a href="#work" aria-label="作品 / Work">01</a><a href="#disciplines" aria-label="领域 / Disciplines">02</a><a href="#about" aria-label="关于 / About">03</a></nav>
-    <span class="rail-year">© 2026</span>
+  <aside class="side-rail" aria-label="章节导航" hidden>
+    <nav>
+      <a href="#work">01</a><a href="#disciplines">02</a><a href="#about">03</a><a href="#contact">04</a>
+    </nav>
   </aside>
   <div class="site-shell" id="home">
     <header class="site-header wrap">
-      <a href="#home" class="wordmark" aria-label="DYG home">DYG<span>.</span></a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="#work" data-i18n="navWork">作品</a><a href="#about" data-i18n="navAbout">关于</a><a href="#contact" data-i18n="navContact">联系</a></nav>
-      <div class="header-actions"><button id="language-toggle" class="language-toggle" aria-label="Switch to English"><span data-language="zh">中</span><span class="lang-divider">/</span><span data-language="en">EN</span></button><button id="theme-toggle" class="icon-button theme-toggle" aria-label="切换深色主题"><svg aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg></button></div>
+      <a href="#home" class="wordmark" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a>
+      <nav id="navigation" class="main-nav" aria-label="主导航">
+        <a href="#work" data-i18n="navWork">作品</a>
+        <a href="#disciplines" data-i18n="navDisciplines">领域</a>
+        <a href="#about" data-i18n="navAbout">关于</a>
+        <a href="#contact" data-i18n="navContact">联系</a>
+      </nav>
+      <div class="header-actions">
+        <button id="language-toggle" class="language-toggle" aria-label="Switch to English"><span data-language="zh">中</span><span class="lang-divider">/</span><span data-language="en">EN</span></button>
+        <button id="theme-toggle" class="icon-button theme-toggle" aria-label="切换深色主题"><svg aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg></button>
+        <button id="menu-toggle" aria-expanded="false" aria-controls="navigation" class="icon-button menu-toggle" aria-label="导航菜单"><span></span><span></span></button>
+      </div>
     </header>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-eyebrow"><span><span class="small-cross">✳</span> <span data-i18n="independent">独立视觉设计师</span></span><span class="edition">PORTFOLIO — 2024 / 2026</span></div>
-        <h1 id="hero-title"><span>IDEAS INTO</span><span class="hero-line-two">IMPACT<span class="hero-period">.</span><span class="hero-flower" aria-hidden="true">✳</span></span></h1>
-        <div class="hero-bottom"><div class="hero-statement"><span class="line-label">DESIGN WITH INTENTION.</span><p data-i18n="heroStatement">让想法，有形。有感。有影响力。</p></div><div class="hero-intro"><p data-i18n="heroIntro">游走于平面、三维与数字之间，<br>用清晰的思考，创造有个性的视觉表达。</p><a href="#work" class="text-link"><span data-i18n="explore">探索我的作品</span><span class="small-plus" aria-hidden="true">+</span></a></div></div>
-        <div class="hero-rule"><span data-i18n="openIdeas">保持好奇，欢迎新的可能。</span><span data-i18n="scroll">向下探索</span><span class="scroll-line" aria-hidden="true"></span></div>
+        <div class="hero-copy">
+          <div class="edition"><span class="edition-mark" aria-hidden="true"></span>PORTFOLIO <span class="edition-rule"></span> <span id="years">2024 — 2026</span></div>
+          <h1 id="hero-title" aria-label="Ideas into impact."><span>IDE<span class="kern">AS</span> INT<span class="kern">O</span></span> <span>IMPACT<span class="period">.</span></span></h1>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sculpture">
+            <img src="assets/dyg-asterisk.webp" width="1254" height="1254" alt="" fetchpriority="high" decoding="async">
+          </div>
+          <svg class="seal" viewBox="0 0 128 128" fill="currentColor">
+            <circle cx="64" cy="64" r="64" fill="var(--accent)"/>
+            <defs><path id="seal-type" d="M64 64m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0"/></defs>
+            <text><textPath href="#seal-type" textLength="287">DYG • VISUAL DESIGN • DYG • VISUAL DESIGN • </textPath></text>
+            <g transform="rotate(-14 64 64)">
+              <ellipse cx="53" cy="53" rx="4.8" ry="10.4"/><ellipse cx="75" cy="53" rx="4.8" ry="10.4"/>
+              <path d="M38 71C46 96 82 96 90 71" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-bottom">
+          <p class="hero-intro" data-i18n="heroIntro">我是 DYG，独立视觉设计师。<br>专注于品牌视觉、三维渲染与数字体验。</p>
+          <a href="#work" class="explore-link"><svg aria-hidden="true"><use href="assets/icons.svg#grid"></use></svg><span data-i18n="explore">浏览作品</span></a>
+        </div>
       </section>
       <section class="work-section wrap" id="work" aria-labelledby="work-title">
-        <div class="section-heading reveal"><div><p class="eyebrow"><span>01 /</span> <span data-i18n="selectedLabel">精选作品</span></p><h2 id="work-title">SELECTED <em>WORK.</em></h2></div><p class="section-note" data-i18n="workNote">不同媒介，同一种认真。<br>一些探索，也是不设边界的回答。</p></div>
-        <div class="filter-bar"><div id="category-filters" class="category-filters" role="group" aria-label="作品分类"></div><span class="project-count" id="project-count" aria-live="polite"></span></div>
-        <div class="filter-detail"><div id="subcategories" class="subcategories" role="group" aria-label="3D 二级分类" hidden></div><label class="tag-filter"><span data-i18n="tagLabel">标签</span><select id="tag-filter" aria-label="标签筛选"></select><svg aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg></label><button class="reset-filter text-button" id="reset-filters" hidden data-i18n="reset">重置筛选</button></div>
+        <div class="work-tools">
+          <div class="work-heading">
+            <h2 id="work-title">Selected Work</h2>
+            <span class="project-count" id="project-count" aria-live="polite"></span>
+          </div>
+          <div id="category-filters" class="category-filters" role="group" aria-label="作品分类"></div>
+          <label class="tag-filter">
+            <svg aria-hidden="true"><use href="assets/icons.svg#sliders"></use></svg>
+            <select id="tag-filter" aria-label="标签筛选"></select>
+            <svg class="tag-chevron" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+          </label>
+        </div>
+        <div class="filter-detail">
+          <div id="subcategories" class="subcategories" role="group" aria-label="3D 二级分类" hidden></div>
+          <button class="reset-filter text-button" id="reset-filters" hidden data-i18n="reset">重置筛选</button>
+        </div>
         <p id="content-warning" class="content-warning" role="status" hidden></p>
         <div id="project-grid" class="project-grid" aria-live="polite" aria-busy="true"></div>
         <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">( 0 )</span><h3 data-i18n="emptyTitle">还没有这样的组合</h3><p data-i18n="emptyText">换个标签，可能会有新的发现。</p><button class="pill-button" id="empty-reset" data-i18n="viewAll">查看全部作品</button></div>
         <div class="work-footer"><p data-i18n="demoNotice">概念演示作品 · 非真实商业委托</p><button id="view-all" class="pill-button"><span data-i18n="viewAll">查看全部作品</span><span class="button-count" id="all-count">08</span></button></div>
       </section>
       <section class="disciplines-section wrap" id="disciplines" aria-labelledby="disciplines-title">
-        <div class="section-heading reveal"><div><p class="eyebrow"><span>02 /</span> <span data-i18n="disciplinesLabel">创作领域</span></p><h2 id="disciplines-title">ONE MIND.<br><em>MANY MEDIUMS.</em></h2></div><p class="section-note" data-i18n="disciplinesNote">不被工具定义，<br>让想法选择最合适的表达。</p></div>
+        <div class="section-heading reveal">
+          <h2 id="disciplines-title">Disciplines</h2>
+          <p class="section-note" data-i18n="disciplinesLabel">创作领域</p>
+        </div>
         <div id="discipline-list" class="discipline-list"></div>
       </section>
       <section class="about-section wrap" id="about" aria-labelledby="about-title">
-        <div class="about-art reveal" aria-label="DYG personal monogram"><div class="art-top"><span>THE PERSON<br>BEHIND THE PIXELS.</span><span>© DYG.</span></div><div class="monogram">d<span>✳</span></div><div class="art-bottom"><span>THINK CLEAR.<br>MAKE BOLD.</span><span class="art-grid" aria-hidden="true">▦</span></div></div>
+        <div class="about-art reveal" role="img" aria-label="DYG personal monogram"><div class="art-top"><span>THE PERSON<br>BEHIND THE PIXELS.</span><span>© DYG.</span></div><div class="monogram">d<svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg></div><div class="art-bottom"><span>THINK CLEAR.<br>MAKE BOLD.</span><span class="art-grid" aria-hidden="true">▦</span></div></div>
         <div class="about-copy reveal"><p class="eyebrow"><span>03 /</span> <span data-i18n="aboutLabel">关于我</span></p><h2 id="about-title" data-i18n="aboutTitle">设计有逻辑，<br>表达有个性。</h2><p data-i18n="aboutBody">你好，我是 DYG，一名探索多种媒介的独立视觉创作者。我相信好的设计始于一个准确的问题，在理性与直觉之间，找到恰到好处的表达。</p><p class="muted" data-i18n="aboutBodyTwo">从品牌的第一印象，到产品的一束光，再到屏幕上的一次交互，我关心细节，更关心设计如何被理解与感受。</p><div class="services"><span data-i18n="servicesLabel">可以一起做的事</span><p data-i18n="services">品牌视觉 / 产品可视化 / 动态影像<br>数字体验 / AI 创意探索</p></div><span class="about-footnote" data-i18n="profileNotice">简介为示例文案，待替换为真实个人资料。</span></div>
       </section>
-      <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-top"><p class="eyebrow"><span>04 /</span> <span data-i18n="contactLabel">开始一段合作</span></p><span class="contact-spark" aria-hidden="true">✳</span></div><h2 id="contact-title">HAVE A GOOD<br><em>IDEA?</em> LET’S TALK.</h2><div class="contact-bottom"><div><a id="email-link" class="email-link" href="mailto:hello@example.com">hello@example.com</a><button id="copy-email" class="icon-button" aria-label="复制邮箱"><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button><p class="contact-note" data-i18n="emailNotice">示例邮箱 · 请在发布前替换联系方式</p></div><div class="social-links" id="social-links"></div></div></div></section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-top"><p class="eyebrow"><span>04 /</span> <span data-i18n="contactLabel">开始一段合作</span></p><svg class="contact-spark" aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg></div><h2 id="contact-title">HAVE A GOOD<br><em>IDE<span class="kern">A?</span></em> LET’S TALK.</h2><div class="contact-bottom"><div><a id="email-link" class="email-link" href="mailto:hello@example.com">hello@example.com</a><button id="copy-email" class="icon-button" aria-label="复制邮箱"><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button><p class="contact-note" data-i18n="emailNotice">示例邮箱 · 请在发布前替换联系方式</p></div><div class="social-links" id="social-links"></div></div></div></section>
     </main>
-    <footer class="site-footer wrap"><a class="wordmark" href="#home" aria-label="DYG home">DYG<span>.</span></a><p>© 2026 DYG. <span data-i18n="footer">以热爱驱动，以设计表达。</span></p><a class="back-top" href="#home" data-i18n="backTop">回到顶部 ↑</a></footer>
+    <footer class="site-footer wrap"><a class="wordmark" href="#home" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a><p>© 2026 DYG. <span data-i18n="footer">以热爱驱动，以设计表达。</span></p><a class="back-top" href="#home" data-i18n="backTop">回到顶部</a></footer>
     <div class="bottom-status"><span><span class="status-square" aria-hidden="true"></span><span data-i18n="status">独立设计 · 多元探索</span></span><span>DYG — <span id="local-time">00:00</span> CST</span><span class="status-right">IDEAS NEVER STAND STILL.</span></div>
   </div>
   <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
-    <div class="dialog-top"><a class="wordmark" href="#home" id="dialog-home" aria-label="DYG home">DYG<span>.</span></a><span id="dialog-position"></span><button id="dialog-close" class="icon-button" aria-label="关闭项目"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
+    <div class="dialog-top"><a class="wordmark" href="#home" id="dialog-home" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a><span id="dialog-position"></span><button id="dialog-close" class="icon-button" aria-label="关闭项目"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
     <div class="dialog-layout"><div class="dialog-visual"><div id="gallery-stage" class="gallery-stage"></div><div class="gallery-controls"><button class="icon-button" id="gallery-prev" aria-label="上一张"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-left"></use></svg></button><span id="gallery-counter" aria-live="polite"></span><button id="zoom-image" class="icon-button" aria-label="放大图片" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#zoom"></use></svg></button><button class="icon-button" id="gallery-next" aria-label="下一张"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg></button></div><div id="gallery-thumbnails" class="gallery-thumbnails"></div><p class="gallery-hint" data-i18n="galleryHint">左右键切换画面 · 滑动浏览 · 点击放大</p></div><div class="dialog-copy"><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-demo" class="demo-badge" data-i18n="concept">自主概念 / 演示项目</p><p id="dialog-fallback" class="content-warning" hidden></p><p id="dialog-summary"></p><dl id="dialog-facts"></dl><div class="outcome"><h3 data-i18n="outcome">设计成果</h3><p id="dialog-outcome"></p></div><div id="dialog-links"></div><button class="text-link" id="share-project"><span data-i18n="copyProject">复制项目链接</span><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button></div></div>
     <div class="dialog-bottom"><button id="project-prev" class="text-button" data-i18n="prevProject">上一项目</button><span data-i18n="dialogFooter">每一次探索，都有新的可能。</span><button id="project-next" class="text-button" data-i18n="nextProject">下一项目</button></div>
   </dialog>

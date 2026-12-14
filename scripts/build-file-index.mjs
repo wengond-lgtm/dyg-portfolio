@@ -24,7 +24,8 @@ const standalone=html
   .replace(/\s*<link rel="preload" href="assets\/space-grotesk-latin\.woff2"[^>]*>/,'')
   .replace('href="assets/favicon.svg"','href="dist/assets/favicon.svg"')
   .replace('href="styles.css"','href="dist/styles.css"')
-  .replaceAll('assets/icons.svg#',' #')
+  .replaceAll('assets/icons.svg#','#')
+  .replaceAll('src="assets/','src="dist/assets/')
   .replace('</head>',`<style>@font-face{font-family:Space Grotesk;src:url(data:font/woff2;base64,${font.toString('base64')}) format('woff2');font-style:normal;font-weight:300 700;font-display:swap}</style></head>`)
   .replace('<script type="module" src="app.js"></script>',`<script>window.__ASSET_BASE__='dist/';window.__PORTFOLIO_DATA__=${encoded};</script><script defer src="dist/file-preview.js"></script>`)
   .replace('</body>',`${symbols.replace('<svg xmlns="http://www.w3.org/2000/svg"><defs>','<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>').replace('</defs>\n</svg>','</defs></svg>')}\n</body>`);

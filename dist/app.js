@@ -16,7 +16,8 @@ const assetBase = window.__ASSET_BASE__ || '';
 const asset = path => assetBase + path;
 const persist = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const pad = n => String(n).padStart(2, '0');
-const icon = name => `<svg aria-hidden="true"><use href="#${name}"></use></svg>`;
+const sprite = window.__PORTFOLIO_DATA__ ? '' : 'assets/icons.svg';
+const icon = name => `<svg aria-hidden="true"><use href="${sprite}#${name}"></use></svg>`;
 function notify(message) {
   const node = $('#toast'); (dialog.open ? dialog : document.body).append(node); node.textContent = message; node.classList.add('visible'); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => node.classList.remove('visible'), 4000);
@@ -29,7 +30,7 @@ function updateThemeButton() {
   const dark = root.dataset.theme === 'dark';
   $('#theme-toggle').innerHTML = icon(dark ? 'sun' : 'moon');
   $('#theme-toggle').setAttribute('aria-label', t(dark ? 'light' : 'dark'));
-  $('meta[name="theme-color"]').content = dark ? '#1b1c19' : '#f6f6f2';
+  $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 $('#theme-toggle').addEventListener('click', async event => {
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -47,16 +48,64 @@ function updateInterface() {
   $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.title = t('metaTitle'); $('meta[name="description"]').content = t('metaDescription');
   $('#language-toggle').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
-  const ariaMap = {'#dialog-close':'close','#gallery-prev':'prevImage','#gallery-next':'nextImage','#zoom-image':'zoom','#copy-email':'copyEmail','#category-filters':'categoryLabel','#subcategories':'subcategoryLabel','#tag-filter':'tagFilter','.main-nav':'navLabel','.side-rail':'sectionNav','.about-art':'monogram'};
+  const ariaMap = {'#menu-toggle':'menu','#dialog-close':'close','#gallery-prev':'prevImage','#gallery-next':'nextImage','#zoom-image':'zoom','#copy-email':'copyEmail','#category-filters':'categoryLabel','#subcategories':'subcategoryLabel','#tag-filter':'tagFilter','.main-nav':'navLabel','.side-rail':'sectionNav','.about-art':'monogram'};
   Object.entries(ariaMap).forEach(([sel,key]) => $(sel).setAttribute('aria-label',t(key)));
-  $$('.wordmark, .rail-mark').forEach(el => el.setAttribute('aria-label','DYG — '+t('home')));
-  $$('.side-rail nav a').forEach((el,i)=>el.setAttribute('aria-label',[t('navWork'),t('disciplinesLabel'),t('navAbout')][i]));
+  $$('.wordmark').forEach(el => el.setAttribute('aria-label','DYG — '+t('home')));
+  $$('.side-rail nav a').forEach((el,i)=>el.setAttribute('aria-label',[t('navWork'),t('disciplinesLabel'),t('navAbout'),t('navContact')][i]));
+  const years = projects.map(p => Number(p.year)).filter(Number.isFinite);
+  if (years.length) $('#years').textContent = [...new Set([Math.min(...years),Math.max(...years)])].join(' — ');
   updateThemeButton(); renderFilters(); renderDisciplines(); renderProfile();
 }
 $('#language-toggle').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh'; persist('dyg-lang', lang); updateInterface(); renderProjects(false);
   if (currentProject) renderDialog();
 });
+const menu = $('#menu-toggle');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  $('.site-header').classList.toggle('menu-open', open);
+  if (open) $('#navigation a').focus({preventScroll:true});
+}
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', e => {
+  if (!e.target.closest('.site-header') || e.target.closest('.site-header a')) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+$('.site-header').addEventListener('focusout', e => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) toggleMenu(false);
+});
+matchMedia('(max-width: 700px)').addEventListener('change', () => toggleMenu(false));
+
+const rail = $('.side-rail');
+const links = $$('.side-rail a');
+const sections = links.map(a => $(a.hash));
+function trackSection() {
+  if (dialog.open || innerWidth <= 980) return;
+  const point = innerHeight * .38;
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = bottom ? sections.length - 1 : sections.findLastIndex(el => el.getBoundingClientRect().top <= point);
+  rail.hidden = active < 0;
+  if (rail.hidden) return;
+  const contact = sections.at(-1).getBoundingClientRect();
+  const centers = links.map(a => {
+    const rect = a.getBoundingClientRect();
+    return rect.top + rect.height / 2;
+  });
+  links.forEach((a, i) => {
+    a.classList.toggle('on-contact', centers[i] >= contact.top && centers[i] < contact.bottom);
+    if (i === active && !a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
+    if (i !== active) a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', trackSection, {passive:true});
+window.addEventListener('resize', trackSection);
+new ResizeObserver(trackSection).observe($('#main'));
+
 function renderProfile() {
   const withLineBreaks = value => esc(value).replace(/\r\n?|\n|\\n/g, '<br>');
   const email = profile.email || 'hello@example.com';
@@ -75,44 +124,78 @@ function renderProfile() {
   $('[data-i18n="emailNotice"]').hidden = !profile.demo;
 }
 function renderFilters() {
-  $('#category-filters').innerHTML = [{id:'all',zh:t('all'),en:t('all')},...categories].map((c,i)=>`<button class="filter-button" data-category="${c.id}" aria-pressed="${category===c.id}">${esc(c[lang])}${i===0 ? `<sup>${pad(projects.length)}</sup>` : ''}</button>`).join('');
+  const group = $('#category-filters');
+  const options = [{id:'all',zh:t('all'),en:t('all')},...categories];
+  if (group.lang !== root.lang) {
+    group.lang = root.lang;
+    group.innerHTML = options.map(c => `<button class="filter-button" data-category="${c.id}">${esc(c[lang])}</button>`).join('');
+    $('#subcategories').innerHTML = [['all','all3d'],['industrial','industrial'],['landscape','landscape']].map(([id,key])=>`<button data-subcategory="${id}">${t(key)}</button>`).join('');
+    $('#tag-filter').innerHTML = `<option value="all">${t('allTags')}</option>` + Object.entries(tags).map(([id,value])=>`<option value="${id}">${esc(value[lang])}</option>`).join('');
+  }
+  $$('#category-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === category)));
+  $$('#subcategories button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.subcategory === subcategory)));
   $('#subcategories').hidden = category !== '3d';
-  $('#subcategories').innerHTML = [['all','all3d'],['industrial','industrial'],['landscape','landscape']].map(([id,key])=>`<button data-subcategory="${id}" aria-pressed="${subcategory===id}">${t(key)}</button>`).join('');
-  $('#tag-filter').innerHTML = `<option value="all">${t('allTags')}</option>` + Object.entries(tags).map(([id,value])=>`<option value="${id}">${esc(value[lang])}</option>`).join('');
   $('#tag-filter').value = tag;
+  $('.tag-filter').classList.toggle('filtered', tag !== 'all');
+  $('#work-title').textContent = featuredOnly ? 'Selected Work' : (category === 'all' && tag === 'all' ? 'All Work' : 'Work');
+  $('#work-title').setAttribute('aria-label', featuredOnly ? t('selectedLabel') : t('workLabel'));
   $('#reset-filters').hidden = category === 'all' && tag === 'all' && subcategory === 'all';
   $('#view-all [data-i18n]').textContent = t(featuredOnly ? 'viewAll' : 'viewFeatured');
   $('#all-count').textContent = pad(featuredOnly ? projects.length : projects.filter(p=>p.featured).length);
 }
+function projectTotal(id) {
+  const count = projects.filter(p => p.category === id).length;
+  return pad(count) + (count === 1 ? ' PROJECT' : ' PROJECTS');
+}
 function renderDisciplines() {
-  $('#discipline-list').innerHTML = categories.map((c,i) => `<button class="discipline-row reveal" data-category="${c.id}" aria-label="${esc((lang==='zh'?'查看':'Explore')+' '+c[lang])}"><span class="discipline-number">${pad(i+1)}</span><span class="discipline-en">${c.en}</span><span class="discipline-detail">${lang==='zh'?c.zh:pad(projects.filter(p=>p.category===c.id).length)+' PROJECTS'}${c.id==='3d'?`<small>${t('industrial')} / ${t('landscape')}</small>`:''}</span><span class="discipline-plus" aria-hidden="true">+</span></button>`).join('');
+  $('#discipline-list').innerHTML = categories.map((c,i) => `<button class="discipline-row reveal" data-category="${c.id}" aria-label="${esc((lang==='zh'?'查看':'Explore')+' '+c[lang])}"><span class="discipline-number">${pad(i+1)}</span><span class="discipline-en">${c.en}</span><span class="discipline-detail">${lang==='zh'?c.zh:projectTotal(c.id)}${c.id==='3d'?`<small>${t('industrial')} / ${t('landscape')}</small>`:''}</span><span class="discipline-plus" aria-hidden="true">+</span></button>`).join('');
 }
 async function renderProjects(animate=true) {
   const version = ++renderVersion, grid = $('#project-grid');
+  grid.setAttribute('aria-busy','true');
   if (animate && !motion.matches) { grid.classList.add('filtering'); await new Promise(r=>setTimeout(r,150)); }
   if (version !== renderVersion) return;
   missingTranslation = false;
   visibleProjects = filterProjects(projects,{category,subcategory,tag,featuredOnly});
-  grid.innerHTML = visibleProjects.map((p,i) => {
+  grid.innerHTML = visibleProjects.map(p => {
     const name = local(p.title), cat = categories.find(c=>c.id===p.category)?.[lang] || p.category;
-    const label = p.subcategory ? t(p.subcategory) : cat;
+    const label = [cat, p.subcategory ? t(p.subcategory) : tags[p.tags[0]]?.[lang]].filter(Boolean).join('  /  ');
     const cover = safeUrl(p.cover,{local:true}) || asset('assets/og.webp');
-    return `<article class="project-card" data-kind="${p.category}"><button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}"><div class="project-image"><img src="${esc(cover)}"${p.coverSmall ? ` srcset="${esc(p.coverSmall)} 640w, ${esc(cover)} 1400w" sizes="(max-width:480px) calc(100vw - 48px), (max-width:760px) 44vw, 52vw"`:''} width="${p.coverWidth||1400}" height="${p.coverHeight||1000}" alt="${esc(local(p.coverAlt || p.title))}" loading="lazy" decoding="async"><span class="card-topline"><span>${pad(projects.indexOf(p)+1)} / ${esc(p.code || cat.toUpperCase())}</span><span>© ${p.year}</span></span><span class="card-hover-title">${esc(name)} · ${esc(cat)} · ${p.year}</span><span class="card-open" aria-hidden="true">+</span>${p.videoUrl?`<span class="video-indicator">${icon('play')}</span>`:''}</div><div class="card-caption"><div><h3>${esc(name)}</h3><p>${esc(label)}${p.tags[0]?' / '+esc(tags[p.tags[0]]?.[lang]||p.tags[0]):''}</p></div><span class="card-year">${p.year}</span></div></button></article>`;
+    return `<article class="project-card reveal" data-kind="${esc(p.category)}">
+      <button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}">
+        <div class="project-image">
+          <img src="${esc(cover)}"${p.coverSmall ? ` srcset="${esc(p.coverSmall)} 640w, ${esc(cover)} 1400w" sizes="(max-width:700px) 92vw, (min-width:1700px) 890px, 52vw"`:''} width="${p.coverWidth||1400}" height="${p.coverHeight||1000}" alt="${esc(local(p.coverAlt || p.title))}" loading="lazy" decoding="async">
+          <span class="card-hover-title">${esc(name)} · ${esc(cat)} · ${esc(p.year)}</span>
+          <span class="card-open" aria-hidden="true">+</span>
+          ${p.videoUrl?`<span class="video-indicator">${icon('play')}</span>`:''}
+        </div>
+        <div class="card-caption">
+          <div><h3>${esc(name)}</h3><p>${esc(label)}</p></div>
+          <span class="card-year">${esc(p.year)}</span>
+        </div>
+      </button>
+    </article>`;
   }).join('');
   grid.setAttribute('aria-busy','false'); grid.classList.remove('filtering');
   $('#empty-state').hidden = visibleProjects.length !== 0;
-  $('#project-count').textContent = `${pad(visibleProjects.length)} ${t('projects')}`;
+  $('#project-count').innerHTML = `<span aria-hidden="true">(${pad(visibleProjects.length)})</span><span class="sr-only">${visibleProjects.length} ${t('projects')}</span>`;
+  observeReveals();
   $('#content-warning').textContent = t('fallback'); $('#content-warning').hidden = !missingTranslation;
   renderFilters();
 }
 function setCategory(value) { category=value; subcategory='all'; featuredOnly=false; renderFilters(); renderProjects(); }
 $('#category-filters').addEventListener('click', e=>{const b=e.target.closest('[data-category]'); if(b)setCategory(b.dataset.category);});
-$('#discipline-list').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){setCategory(b.dataset.category);$('#work').scrollIntoView({behavior:motion.matches?'instant':'smooth'});}});
+$('#discipline-list').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){tag='all';setCategory(b.dataset.category);$('#work').scrollIntoView({behavior:motion.matches?'instant':'smooth'});}});
 $('#subcategories').addEventListener('click',e=>{const b=e.target.closest('[data-subcategory]');if(b){subcategory=b.dataset.subcategory;renderFilters();renderProjects();}});
 $('#tag-filter').addEventListener('change',e=>{tag=e.target.value;featuredOnly=false;renderProjects();});
 function resetFilters() { category='all';subcategory='all';tag='all';featuredOnly=false;renderProjects(); }
 $('#reset-filters').addEventListener('click',resetFilters);$('#empty-reset').addEventListener('click',resetFilters);
-$('#view-all').addEventListener('click',()=>{featuredOnly=!featuredOnly;category='all';subcategory='all';tag='all';renderProjects();});
+$('#view-all').addEventListener('click',async () => {
+  featuredOnly=!featuredOnly;category='all';subcategory='all';tag='all';
+  await renderProjects();
+  $('#work').scrollIntoView({block:'start'});
+  $('#category-filters button').focus({preventScroll:true});
+});
 $('#project-grid').addEventListener('click',e=>{
   const b=e.target.closest('[data-project]');if(!b)return;
   returnFocus=b;dialogSequence=visibleProjects.slice();
@@ -204,18 +287,18 @@ $('#share-project').addEventListener('click',()=>copy(location.href));$('#copy-e
 window.addEventListener('hashchange',syncHash);window.addEventListener('popstate',syncHash);
 function updateClock(){ $('#local-time').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai',hour12:false}).format(new Date()); }
 updateClock();setInterval(updateClock,60000);
-const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}});},{threshold:.08});
-function observeReveals(){if(!motion.matches)$$('.reveal').forEach(el=>{el.classList.add('js-reveal');observer.observe(el);});}
+const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}});},{rootMargin:'0px 0px 80px',threshold:.01});
+function observeReveals(){if(!motion.matches)$$('.reveal:not(.js-reveal)').forEach(el=>{el.classList.add('js-reveal');observer.observe(el);});}
 async function init(){
   updateInterface();
   try{
     if (window.__PORTFOLIO_DATA__) {
       projects = window.__PORTFOLIO_DATA__.projects;
       profile = window.__PORTFOLIO_DATA__.profile;
-      updateInterface(); await renderProjects(false); observeReveals(); syncHash(); return;
+      updateInterface(); await renderProjects(false); syncHash(); return;
     }
     const [data,config]=await Promise.all([fetch('data/projects.json').then(r=>{if(!r.ok)throw Error('projects');return r.json();}),fetch('data/profile.json').then(r=>{if(!r.ok)throw Error('profile');return r.json();})]);
-    projects=data;profile=config;updateInterface();await renderProjects(false);observeReveals();syncHash();
+    projects=data;profile=config;updateInterface();await renderProjects(false);syncHash();
   }catch{
     $('#project-grid').setAttribute('aria-busy','false');$('#project-grid').innerHTML=`<div class="load-error"><p>${t('error')}</p><button class="pill-button" id="retry-load">${t('retry')}</button></div>`;$('#retry-load').addEventListener('click',init);
   }

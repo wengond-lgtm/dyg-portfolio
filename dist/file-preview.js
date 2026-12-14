@@ -30,10 +30,10 @@ function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c =>
 
 const messages = {
   zh: {
-    skip:'跳至主要内容', rail:'独立思考 · 持续创造', navWork:'作品', navAbout:'关于', navContact:'联系', independent:'独立视觉设计师', heroStatement:'让想法，有形。有感。有影响力。', heroIntro:'游走于平面、三维与数字之间，<br>用清晰的思考，创造有个性的视觉表达。', explore:'探索我的作品', openIdeas:'保持好奇，欢迎新的可能。', scroll:'向下探索', selectedLabel:'精选作品', workNote:'不同媒介，同一种认真。<br>一些探索，也是不设边界的回答。', tagLabel:'标签', reset:'重置筛选', emptyTitle:'还没有这样的组合', emptyText:'换个标签，可能会有新的发现。', viewAll:'查看全部作品', viewFeatured:'返回精选作品', demoNotice:'概念演示作品 · 非真实商业委托', disciplinesLabel:'创作领域', disciplinesNote:'不被工具定义，<br>让想法选择最合适的表达。', aboutLabel:'关于我', aboutTitle:'设计有逻辑，<br>表达有个性。', aboutBody:'你好，我是 DYG，一名探索多种媒介的独立视觉创作者。我相信好的设计始于一个准确的问题，在理性与直觉之间，找到恰到好处的表达。', aboutBodyTwo:'从品牌的第一印象，到产品的一束光，再到屏幕上的一次交互，我关心细节，更关心设计如何被理解与感受。', servicesLabel:'可以一起做的事', services:'品牌视觉 / 产品可视化 / 动态影像<br>数字体验 / AI 创意探索', profileNotice:'简介为示例文案，待替换为真实个人资料。', contactLabel:'开始一段合作', emailNotice:'示例邮箱 · 请在发布前替换联系方式', footer:'以热爱驱动，以设计表达。', backTop:'回到顶部 ↑', status:'独立设计 · 多元探索', concept:'自主概念 / 演示项目', galleryHint:'左右键切换画面 · 滑动浏览 · 点击放大', outcome:'设计成果', copyProject:'复制项目链接', prevProject:'上一项目', nextProject:'下一项目', dialogFooter:'每一次探索，都有新的可能。', all:'全部', allTags:'全部标签', all3d:'全部 3D', industrial:'工业产品', landscape:'景观', projects:'个项目', year:'年份', client:'委托方', role:'职责', tools:'工具', fallback:'部分译文暂缺，已显示英文；未提供内容标记为待补充。', error:'作品加载失败，请刷新页面重试。', retry:'重新加载', close:'关闭项目', prevImage:'上一张', nextImage:'下一张', zoom:'放大图片', unzoom:'恢复图片尺寸', dark:'切换深色主题', light:'切换浅色主题', copyEmail:'复制邮箱', copied:'已复制到剪贴板', copyFailed:'无法自动复制，请手动复制：', live:'访问项目', caseStudy:'查看完整案例', categoryLabel:'作品分类', subcategoryLabel:'3D 二级分类', tagFilter:'标签筛选', navLabel:'主导航', sectionNav:'章节导航', image:'画面', video:'播放影片', notFound:'这个项目链接不存在，已返回作品列表。', example:'示例链接', metaTitle:'DYG. — 独立视觉设计师 · 个人作品集', metaDescription:'DYG. 独立视觉设计作品集。探索平面设计、3D 渲染、动态影像、网站设计与 AI 视觉的交汇。当前作品为概念演示。', mediaError:'媒体暂时无法播放，请稍后重试。', openProject:'打开项目', total:'共', home:'返回首页', monogram:'DYG 个人字标'
+    skip:'跳至主要内容', navWork:'作品', navDisciplines:'领域', navAbout:'关于', navContact:'联系', menu:'导航菜单', heroIntro:'我是 DYG，独立视觉设计师。<br>专注于品牌视觉、三维渲染与数字体验。', explore:'浏览作品', selectedLabel:'精选作品', workLabel:'作品集', reset:'重置筛选', emptyTitle:'还没有这样的组合', emptyText:'换个标签，可能会有新的发现。', viewAll:'查看全部作品', viewFeatured:'返回精选作品', demoNotice:'概念演示作品 · 非真实商业委托', disciplinesLabel:'创作领域', aboutLabel:'关于我', aboutTitle:'设计有逻辑，<br>表达有个性。', aboutBody:'你好，我是 DYG，一名探索多种媒介的独立视觉创作者。我相信好的设计始于一个准确的问题，在理性与直觉之间，找到恰到好处的表达。', aboutBodyTwo:'从品牌的第一印象，到产品的一束光，再到屏幕上的一次交互，我关心细节，更关心设计如何被理解与感受。', servicesLabel:'可以一起做的事', services:'品牌视觉 / 产品可视化 / 动态影像<br>数字体验 / AI 创意探索', profileNotice:'简介为示例文案，待替换为真实个人资料。', contactLabel:'开始一段合作', emailNotice:'示例邮箱 · 请在发布前替换联系方式', footer:'以热爱驱动，以设计表达。', backTop:'回到顶部', status:'独立设计 · 多元探索', concept:'自主概念 / 演示项目', galleryHint:'左右键切换画面 · 滑动浏览 · 点击放大', outcome:'设计成果', copyProject:'复制项目链接', prevProject:'上一项目', nextProject:'下一项目', dialogFooter:'每一次探索，都有新的可能。', all:'全部', allTags:'全部标签', all3d:'全部 3D', industrial:'工业产品', landscape:'景观', projects:'个项目', year:'年份', client:'委托方', role:'职责', tools:'工具', fallback:'部分译文暂缺，已显示英文；未提供内容标记为待补充。', error:'作品加载失败，请刷新页面重试。', retry:'重新加载', close:'关闭项目', prevImage:'上一张', nextImage:'下一张', zoom:'放大图片', unzoom:'恢复图片尺寸', dark:'切换深色主题', light:'切换浅色主题', copyEmail:'复制邮箱', copied:'已复制到剪贴板', copyFailed:'无法自动复制，请手动复制：', live:'访问项目', caseStudy:'查看完整案例', categoryLabel:'作品分类', subcategoryLabel:'3D 二级分类', tagFilter:'标签筛选', navLabel:'主导航', sectionNav:'章节导航', image:'画面', video:'播放影片', notFound:'这个项目链接不存在，已返回作品列表。', example:'示例链接', metaTitle:'DYG. — 独立视觉设计师 · 个人作品集', metaDescription:'DYG. 独立视觉设计作品集。探索平面设计、3D 渲染、动态影像、网站设计与 AI 视觉的交汇。当前作品为概念演示。', mediaError:'媒体暂时无法播放，请稍后重试。', openProject:'打开项目', total:'共', home:'返回首页', monogram:'DYG 个人字标'
   },
   en: {
-    skip:'Skip to content', rail:'INDEPENDENT MIND · ALWAYS CREATING', navWork:'Work', navAbout:'About', navContact:'Contact', independent:'INDEPENDENT VISUAL DESIGNER', heroStatement:'Making ideas seen. Felt. Remembered.', heroIntro:'At the intersection of graphic, spatial and digital.<br>Clear thinking. Distinctive visual expression.', explore:'Explore my work', openIdeas:'Stay curious. Open to new possibilities.', scroll:'SCROLL TO EXPLORE', selectedLabel:'SELECTED PROJECTS', workNote:'Different mediums. The same intention.<br>Explorations without a fixed boundary.', tagLabel:'Tag', reset:'Reset filters', emptyTitle:'No projects in this mix', emptyText:'Try another tag. Discover something unexpected.', viewAll:'View all projects', viewFeatured:'Back to selected work', demoNotice:'Concept demonstrations · Not commissioned work', disciplinesLabel:'CREATIVE DISCIPLINES', disciplinesNote:'Never defined by a tool.<br>Let the idea choose its own medium.', aboutLabel:'A LITTLE ABOUT ME', aboutTitle:'Clear thinking.<br>Distinct expression.', aboutBody:'Hello, I’m DYG, an independent visual creator working across mediums. I believe good design starts with the right question, finding its voice somewhere between reason and intuition.', aboutBodyTwo:'From a brand’s first impression to light on an object and an interaction on screen, I care about the details — and how design is understood and felt.', servicesLabel:'LET’S CREATE', services:'Visual identity / Product visualization / Motion<br>Digital experiences / AI exploration', profileNotice:'Sample biography. Replace with verified personal details.', contactLabel:'START A CONVERSATION', emailNotice:'Example email · Replace contact details before sharing', footer:'Driven by curiosity. Expressed through design.', backTop:'Back to top ↑', status:'INDEPENDENT DESIGN · OPEN EXPLORATION', concept:'SELF-INITIATED / DEMO PROJECT', galleryHint:'Arrow keys to browse · Swipe to explore · Click to zoom', outcome:'Design outcome', copyProject:'Copy project link', prevProject:'Previous project', nextProject:'Next project', dialogFooter:'Every exploration opens a new possibility.', all:'All work', allTags:'All tags', all3d:'All 3D', industrial:'Industrial product', landscape:'Landscape', projects:'projects', year:'Year', client:'Client', role:'Role', tools:'Tools', fallback:'Some translations are unavailable. English is shown; missing content is marked as pending.', error:'Projects could not be loaded. Please try again.', retry:'Try again', close:'Close project', prevImage:'Previous image', nextImage:'Next image', zoom:'Zoom image', unzoom:'Reset image size', dark:'Switch to dark theme', light:'Switch to light theme', copyEmail:'Copy email address', copied:'Copied to clipboard', copyFailed:'Please copy manually: ', live:'Visit project', caseStudy:'Read full case study', categoryLabel:'Project categories', subcategoryLabel:'3D subcategories', tagFilter:'Filter by tag', navLabel:'Main navigation', sectionNav:'Section navigation', image:'Image', video:'Play film', notFound:'This project link does not exist. Showing all work.', example:'example', metaTitle:'DYG. — Independent Visual Designer · Portfolio', metaDescription:'Independent visual design across graphic design, 3D rendering, motion, websites and AI visuals. A selection of concept demonstration projects.', mediaError:'This media could not be played. Please try again later.', openProject:'Open project', total:'of', home:'Back to home', monogram:'DYG personal monogram'
+    skip:'Skip to content', navWork:'Work', navDisciplines:'Disciplines', navAbout:'About', navContact:'Contact', menu:'Navigation menu', heroIntro:'I’m DYG, an independent visual designer.<br> I work across branding, 3D and the web.', explore:'View work', selectedLabel:'Selected Work', workLabel:'Work', reset:'Reset filters', emptyTitle:'No projects in this mix', emptyText:'Try another tag. Discover something unexpected.', viewAll:'View all projects', viewFeatured:'Back to selected work', demoNotice:'Concept demonstrations · Not commissioned work', disciplinesLabel:'Creative disciplines', aboutLabel:'A LITTLE ABOUT ME', aboutTitle:'Clear thinking.<br>Distinct expression.', aboutBody:'Hello, I’m DYG, an independent visual creator working across mediums. I believe good design starts with the right question, finding its voice somewhere between reason and intuition.', aboutBodyTwo:'From a brand’s first impression to light on an object and an interaction on screen, I care about the details — and how design is understood and felt.', servicesLabel:'LET’S CREATE', services:'Visual identity / Product visualization / Motion<br>Digital experiences / AI exploration', profileNotice:'Sample biography. Replace with verified personal details.', contactLabel:'START A CONVERSATION', emailNotice:'Example email · Replace contact details before sharing', footer:'Driven by curiosity. Expressed through design.', backTop:'Back to top', status:'INDEPENDENT DESIGN · OPEN EXPLORATION', concept:'SELF-INITIATED / DEMO PROJECT', galleryHint:'Arrow keys to browse · Swipe to explore · Click to zoom', outcome:'Design outcome', copyProject:'Copy project link', prevProject:'Previous project', nextProject:'Next project', dialogFooter:'Every exploration opens a new possibility.', all:'All', allTags:'All tags', all3d:'All 3D', industrial:'Industrial product', landscape:'Landscape', projects:'projects', year:'Year', client:'Client', role:'Role', tools:'Tools', fallback:'Some translations are unavailable. English is shown; missing content is marked as pending.', error:'Projects could not be loaded. Please try again.', retry:'Try again', close:'Close project', prevImage:'Previous image', nextImage:'Next image', zoom:'Zoom image', unzoom:'Reset image size', dark:'Switch to dark theme', light:'Switch to light theme', copyEmail:'Copy email address', copied:'Copied to clipboard', copyFailed:'Please copy manually: ', live:'Visit project', caseStudy:'Read full case study', categoryLabel:'Project categories', subcategoryLabel:'3D subcategories', tagFilter:'Filter by tag', navLabel:'Main navigation', sectionNav:'Section navigation', image:'Image', video:'Play film', notFound:'This project link does not exist. Showing all work.', example:'example', metaTitle:'DYG. — Independent Visual Designer · Portfolio', metaDescription:'Independent visual design across graphic design, 3D rendering, motion, websites and AI visuals. A selection of concept demonstration projects.', mediaError:'This media could not be played. Please try again later.', openProject:'Open project', total:'of', home:'Back to home', monogram:'DYG personal monogram'
   }
 };
 
@@ -55,7 +55,8 @@ const assetBase = window.__ASSET_BASE__ || '';
 const asset = path => assetBase + path;
 const persist = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const pad = n => String(n).padStart(2, '0');
-const icon = name => `<svg aria-hidden="true"><use href="#${name}"></use></svg>`;
+const sprite = window.__PORTFOLIO_DATA__ ? '' : 'assets/icons.svg';
+const icon = name => `<svg aria-hidden="true"><use href="${sprite}#${name}"></use></svg>`;
 function notify(message) {
   const node = $('#toast'); (dialog.open ? dialog : document.body).append(node); node.textContent = message; node.classList.add('visible'); clearTimeout(toastTimer);
   toastTimer = setTimeout(() => node.classList.remove('visible'), 4000);
@@ -68,7 +69,7 @@ function updateThemeButton() {
   const dark = root.dataset.theme === 'dark';
   $('#theme-toggle').innerHTML = icon(dark ? 'sun' : 'moon');
   $('#theme-toggle').setAttribute('aria-label', t(dark ? 'light' : 'dark'));
-  $('meta[name="theme-color"]').content = dark ? '#1b1c19' : '#f6f6f2';
+  $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 $('#theme-toggle').addEventListener('click', async event => {
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -86,16 +87,64 @@ function updateInterface() {
   $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.title = t('metaTitle'); $('meta[name="description"]').content = t('metaDescription');
   $('#language-toggle').setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换为中文');
-  const ariaMap = {'#dialog-close':'close','#gallery-prev':'prevImage','#gallery-next':'nextImage','#zoom-image':'zoom','#copy-email':'copyEmail','#category-filters':'categoryLabel','#subcategories':'subcategoryLabel','#tag-filter':'tagFilter','.main-nav':'navLabel','.side-rail':'sectionNav','.about-art':'monogram'};
+  const ariaMap = {'#menu-toggle':'menu','#dialog-close':'close','#gallery-prev':'prevImage','#gallery-next':'nextImage','#zoom-image':'zoom','#copy-email':'copyEmail','#category-filters':'categoryLabel','#subcategories':'subcategoryLabel','#tag-filter':'tagFilter','.main-nav':'navLabel','.side-rail':'sectionNav','.about-art':'monogram'};
   Object.entries(ariaMap).forEach(([sel,key]) => $(sel).setAttribute('aria-label',t(key)));
-  $$('.wordmark, .rail-mark').forEach(el => el.setAttribute('aria-label','DYG — '+t('home')));
-  $$('.side-rail nav a').forEach((el,i)=>el.setAttribute('aria-label',[t('navWork'),t('disciplinesLabel'),t('navAbout')][i]));
+  $$('.wordmark').forEach(el => el.setAttribute('aria-label','DYG — '+t('home')));
+  $$('.side-rail nav a').forEach((el,i)=>el.setAttribute('aria-label',[t('navWork'),t('disciplinesLabel'),t('navAbout'),t('navContact')][i]));
+  const years = projects.map(p => Number(p.year)).filter(Number.isFinite);
+  if (years.length) $('#years').textContent = [...new Set([Math.min(...years),Math.max(...years)])].join(' — ');
   updateThemeButton(); renderFilters(); renderDisciplines(); renderProfile();
 }
 $('#language-toggle').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh'; persist('dyg-lang', lang); updateInterface(); renderProjects(false);
   if (currentProject) renderDialog();
 });
+const menu = $('#menu-toggle');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  $('.site-header').classList.toggle('menu-open', open);
+  if (open) $('#navigation a').focus({preventScroll:true});
+}
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', e => {
+  if (!e.target.closest('.site-header') || e.target.closest('.site-header a')) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+$('.site-header').addEventListener('focusout', e => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) toggleMenu(false);
+});
+matchMedia('(max-width: 700px)').addEventListener('change', () => toggleMenu(false));
+
+const rail = $('.side-rail');
+const links = $$('.side-rail a');
+const sections = links.map(a => $(a.hash));
+function trackSection() {
+  if (dialog.open || innerWidth <= 980) return;
+  const point = innerHeight * .38;
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = bottom ? sections.length - 1 : sections.findLastIndex(el => el.getBoundingClientRect().top <= point);
+  rail.hidden = active < 0;
+  if (rail.hidden) return;
+  const contact = sections.at(-1).getBoundingClientRect();
+  const centers = links.map(a => {
+    const rect = a.getBoundingClientRect();
+    return rect.top + rect.height / 2;
+  });
+  links.forEach((a, i) => {
+    a.classList.toggle('on-contact', centers[i] >= contact.top && centers[i] < contact.bottom);
+    if (i === active && !a.hasAttribute('aria-current')) a.setAttribute('aria-current','location');
+    if (i !== active) a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', trackSection, {passive:true});
+window.addEventListener('resize', trackSection);
+new ResizeObserver(trackSection).observe($('#main'));
+
 function renderProfile() {
   const withLineBreaks = value => esc(value).replace(/\r\n?|\n|\\n/g, '<br>');
   const email = profile.email || 'hello@example.com';
@@ -114,44 +163,78 @@ function renderProfile() {
   $('[data-i18n="emailNotice"]').hidden = !profile.demo;
 }
 function renderFilters() {
-  $('#category-filters').innerHTML = [{id:'all',zh:t('all'),en:t('all')},...categories].map((c,i)=>`<button class="filter-button" data-category="${c.id}" aria-pressed="${category===c.id}">${esc(c[lang])}${i===0 ? `<sup>${pad(projects.length)}</sup>` : ''}</button>`).join('');
+  const group = $('#category-filters');
+  const options = [{id:'all',zh:t('all'),en:t('all')},...categories];
+  if (group.lang !== root.lang) {
+    group.lang = root.lang;
+    group.innerHTML = options.map(c => `<button class="filter-button" data-category="${c.id}">${esc(c[lang])}</button>`).join('');
+    $('#subcategories').innerHTML = [['all','all3d'],['industrial','industrial'],['landscape','landscape']].map(([id,key])=>`<button data-subcategory="${id}">${t(key)}</button>`).join('');
+    $('#tag-filter').innerHTML = `<option value="all">${t('allTags')}</option>` + Object.entries(tags).map(([id,value])=>`<option value="${id}">${esc(value[lang])}</option>`).join('');
+  }
+  $$('#category-filters button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === category)));
+  $$('#subcategories button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.subcategory === subcategory)));
   $('#subcategories').hidden = category !== '3d';
-  $('#subcategories').innerHTML = [['all','all3d'],['industrial','industrial'],['landscape','landscape']].map(([id,key])=>`<button data-subcategory="${id}" aria-pressed="${subcategory===id}">${t(key)}</button>`).join('');
-  $('#tag-filter').innerHTML = `<option value="all">${t('allTags')}</option>` + Object.entries(tags).map(([id,value])=>`<option value="${id}">${esc(value[lang])}</option>`).join('');
   $('#tag-filter').value = tag;
+  $('.tag-filter').classList.toggle('filtered', tag !== 'all');
+  $('#work-title').textContent = featuredOnly ? 'Selected Work' : (category === 'all' && tag === 'all' ? 'All Work' : 'Work');
+  $('#work-title').setAttribute('aria-label', featuredOnly ? t('selectedLabel') : t('workLabel'));
   $('#reset-filters').hidden = category === 'all' && tag === 'all' && subcategory === 'all';
   $('#view-all [data-i18n]').textContent = t(featuredOnly ? 'viewAll' : 'viewFeatured');
   $('#all-count').textContent = pad(featuredOnly ? projects.length : projects.filter(p=>p.featured).length);
 }
+function projectTotal(id) {
+  const count = projects.filter(p => p.category === id).length;
+  return pad(count) + (count === 1 ? ' PROJECT' : ' PROJECTS');
+}
 function renderDisciplines() {
-  $('#discipline-list').innerHTML = categories.map((c,i) => `<button class="discipline-row reveal" data-category="${c.id}" aria-label="${esc((lang==='zh'?'查看':'Explore')+' '+c[lang])}"><span class="discipline-number">${pad(i+1)}</span><span class="discipline-en">${c.en}</span><span class="discipline-detail">${lang==='zh'?c.zh:pad(projects.filter(p=>p.category===c.id).length)+' PROJECTS'}${c.id==='3d'?`<small>${t('industrial')} / ${t('landscape')}</small>`:''}</span><span class="discipline-plus" aria-hidden="true">+</span></button>`).join('');
+  $('#discipline-list').innerHTML = categories.map((c,i) => `<button class="discipline-row reveal" data-category="${c.id}" aria-label="${esc((lang==='zh'?'查看':'Explore')+' '+c[lang])}"><span class="discipline-number">${pad(i+1)}</span><span class="discipline-en">${c.en}</span><span class="discipline-detail">${lang==='zh'?c.zh:projectTotal(c.id)}${c.id==='3d'?`<small>${t('industrial')} / ${t('landscape')}</small>`:''}</span><span class="discipline-plus" aria-hidden="true">+</span></button>`).join('');
 }
 async function renderProjects(animate=true) {
   const version = ++renderVersion, grid = $('#project-grid');
+  grid.setAttribute('aria-busy','true');
   if (animate && !motion.matches) { grid.classList.add('filtering'); await new Promise(r=>setTimeout(r,150)); }
   if (version !== renderVersion) return;
   missingTranslation = false;
   visibleProjects = filterProjects(projects,{category,subcategory,tag,featuredOnly});
-  grid.innerHTML = visibleProjects.map((p,i) => {
+  grid.innerHTML = visibleProjects.map(p => {
     const name = local(p.title), cat = categories.find(c=>c.id===p.category)?.[lang] || p.category;
-    const label = p.subcategory ? t(p.subcategory) : cat;
+    const label = [cat, p.subcategory ? t(p.subcategory) : tags[p.tags[0]]?.[lang]].filter(Boolean).join('  /  ');
     const cover = safeUrl(p.cover,{local:true}) || asset('assets/og.webp');
-    return `<article class="project-card" data-kind="${p.category}"><button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}"><div class="project-image"><img src="${esc(cover)}"${p.coverSmall ? ` srcset="${esc(p.coverSmall)} 640w, ${esc(cover)} 1400w" sizes="(max-width:480px) calc(100vw - 48px), (max-width:760px) 44vw, 52vw"`:''} width="${p.coverWidth||1400}" height="${p.coverHeight||1000}" alt="${esc(local(p.coverAlt || p.title))}" loading="lazy" decoding="async"><span class="card-topline"><span>${pad(projects.indexOf(p)+1)} / ${esc(p.code || cat.toUpperCase())}</span><span>© ${p.year}</span></span><span class="card-hover-title">${esc(name)} · ${esc(cat)} · ${p.year}</span><span class="card-open" aria-hidden="true">+</span>${p.videoUrl?`<span class="video-indicator">${icon('play')}</span>`:''}</div><div class="card-caption"><div><h3>${esc(name)}</h3><p>${esc(label)}${p.tags[0]?' / '+esc(tags[p.tags[0]]?.[lang]||p.tags[0]):''}</p></div><span class="card-year">${p.year}</span></div></button></article>`;
+    return `<article class="project-card reveal" data-kind="${esc(p.category)}">
+      <button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}">
+        <div class="project-image">
+          <img src="${esc(cover)}"${p.coverSmall ? ` srcset="${esc(p.coverSmall)} 640w, ${esc(cover)} 1400w" sizes="(max-width:700px) 92vw, (min-width:1700px) 890px, 52vw"`:''} width="${p.coverWidth||1400}" height="${p.coverHeight||1000}" alt="${esc(local(p.coverAlt || p.title))}" loading="lazy" decoding="async">
+          <span class="card-hover-title">${esc(name)} · ${esc(cat)} · ${esc(p.year)}</span>
+          <span class="card-open" aria-hidden="true">+</span>
+          ${p.videoUrl?`<span class="video-indicator">${icon('play')}</span>`:''}
+        </div>
+        <div class="card-caption">
+          <div><h3>${esc(name)}</h3><p>${esc(label)}</p></div>
+          <span class="card-year">${esc(p.year)}</span>
+        </div>
+      </button>
+    </article>`;
   }).join('');
   grid.setAttribute('aria-busy','false'); grid.classList.remove('filtering');
   $('#empty-state').hidden = visibleProjects.length !== 0;
-  $('#project-count').textContent = `${pad(visibleProjects.length)} ${t('projects')}`;
+  $('#project-count').innerHTML = `<span aria-hidden="true">(${pad(visibleProjects.length)})</span><span class="sr-only">${visibleProjects.length} ${t('projects')}</span>`;
+  observeReveals();
   $('#content-warning').textContent = t('fallback'); $('#content-warning').hidden = !missingTranslation;
   renderFilters();
 }
 function setCategory(value) { category=value; subcategory='all'; featuredOnly=false; renderFilters(); renderProjects(); }
 $('#category-filters').addEventListener('click', e=>{const b=e.target.closest('[data-category]'); if(b)setCategory(b.dataset.category);});
-$('#discipline-list').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){setCategory(b.dataset.category);$('#work').scrollIntoView({behavior:motion.matches?'instant':'smooth'});}});
+$('#discipline-list').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b){tag='all';setCategory(b.dataset.category);$('#work').scrollIntoView({behavior:motion.matches?'instant':'smooth'});}});
 $('#subcategories').addEventListener('click',e=>{const b=e.target.closest('[data-subcategory]');if(b){subcategory=b.dataset.subcategory;renderFilters();renderProjects();}});
 $('#tag-filter').addEventListener('change',e=>{tag=e.target.value;featuredOnly=false;renderProjects();});
 function resetFilters() { category='all';subcategory='all';tag='all';featuredOnly=false;renderProjects(); }
 $('#reset-filters').addEventListener('click',resetFilters);$('#empty-reset').addEventListener('click',resetFilters);
-$('#view-all').addEventListener('click',()=>{featuredOnly=!featuredOnly;category='all';subcategory='all';tag='all';renderProjects();});
+$('#view-all').addEventListener('click',async () => {
+  featuredOnly=!featuredOnly;category='all';subcategory='all';tag='all';
+  await renderProjects();
+  $('#work').scrollIntoView({block:'start'});
+  $('#category-filters button').focus({preventScroll:true});
+});
 $('#project-grid').addEventListener('click',e=>{
   const b=e.target.closest('[data-project]');if(!b)return;
   returnFocus=b;dialogSequence=visibleProjects.slice();
@@ -243,18 +326,18 @@ $('#share-project').addEventListener('click',()=>copy(location.href));$('#copy-e
 window.addEventListener('hashchange',syncHash);window.addEventListener('popstate',syncHash);
 function updateClock(){ $('#local-time').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai',hour12:false}).format(new Date()); }
 updateClock();setInterval(updateClock,60000);
-const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}});},{threshold:.08});
-function observeReveals(){if(!motion.matches)$$('.reveal').forEach(el=>{el.classList.add('js-reveal');observer.observe(el);});}
+const observer = new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}});},{rootMargin:'0px 0px 80px',threshold:.01});
+function observeReveals(){if(!motion.matches)$$('.reveal:not(.js-reveal)').forEach(el=>{el.classList.add('js-reveal');observer.observe(el);});}
 async function init(){
   updateInterface();
   try{
     if (window.__PORTFOLIO_DATA__) {
       projects = window.__PORTFOLIO_DATA__.projects;
       profile = window.__PORTFOLIO_DATA__.profile;
-      updateInterface(); await renderProjects(false); observeReveals(); syncHash(); return;
+      updateInterface(); await renderProjects(false); syncHash(); return;
     }
     const [data,config]=await Promise.all([fetch('data/projects.json').then(r=>{if(!r.ok)throw Error('projects');return r.json();}),fetch('data/profile.json').then(r=>{if(!r.ok)throw Error('profile');return r.json();})]);
-    projects=data;profile=config;updateInterface();await renderProjects(false);observeReveals();syncHash();
+    projects=data;profile=config;updateInterface();await renderProjects(false);syncHash();
   }catch{
     $('#project-grid').setAttribute('aria-busy','false');$('#project-grid').innerHTML=`<div class="load-error"><p>${t('error')}</p><button class="pill-button" id="retry-load">${t('retry')}</button></div>`;$('#retry-load').addEventListener('click',init);
   }
