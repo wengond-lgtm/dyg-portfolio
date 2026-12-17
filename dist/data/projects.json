@@ -22,8 +22,8 @@
       "Digital composition"
     ],
     "summary": {
-      "zh": "以「感受先行」为主题的自主海报实验。用紧凑字形、荧光黄与高密度节奏，让字体成为画面的主角。此项目为网站演示而制作，不代表真实客户委托。",
-      "en": "A self-initiated typographic study about feeling first. Condensed rhythm and acid yellow turn type into the main character. Created as a portfolio demonstration, not a client commission."
+      "zh": "把三行粗体压紧，荧光黄铺满画面。缩到手机缩略图时，黑字的轮廓依然是最大的视觉元素。",
+      "en": "Three tightly stacked lines sit on acid yellow. Even at thumbnail size, the black letterforms occupy the largest area."
     },
     "cover": "assets/form.webp",
     "coverSmall": "assets/form-small.webp",
@@ -61,10 +61,32 @@
     ],
     "code": "GRAPHIC DESIGN",
     "outcome": {
-      "zh": "完成主海报与字体系统延展，展示跨尺寸视觉一致性；无商业效果数据。",
-      "en": "A key poster and typographic extension demonstrate a consistent visual language across formats. No commercial performance claims."
+      "zh": "完成主海报与字体样张两幅设计。",
+      "en": "A key poster and a companion type specimen."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "只看一眼，能记住这张海报属于谁吗？",
+        "en": "Can a poster make its maker memorable at a glance?"
+      },
+      "audience": {
+        "zh": "在快速滑过的信息流里，读者可能先记住色块和字形，随后才读完句子。",
+        "en": "People scrolling quickly may register colour and letterforms before reading the whole line."
+      },
+      "position": {
+        "zh": "让 FORM 以大胆的文字编排被认出。每次换主题，都保留同一种节奏。",
+        "en": "Give FORM a recognisable typographic voice that survives a change of subject."
+      },
+      "measure": {
+        "zh": "让两组人分别短暂看同文案的两个版本，稍后从混排海报里挑出同一品牌，记录辨认率和误认对象。",
+        "en": "Briefly show two groups different layouts of the same copy. Later ask them to pick related posters from a mix and record recognition and false matches."
+      },
+      "next": {
+        "zh": "用另一条文案和竖版尺寸重做。如果只记住黄色，下一版加强独有的字形。",
+        "en": "Try new copy and a vertical format. If people recall only the colour, strengthen the signature letterforms."
+      }
+    }
   },
   {
     "id": "02",
@@ -89,8 +111,8 @@
       "Art direction"
     ],
     "summary": {
-      "zh": "探索声音设备的安静表达。哑光头梁与金属耳罩在柔和光线下形成对比，一处荧光色细节呼应功能。展示图由 AI 生成，用于演示产品可视化方向，并非实际建模交付。",
-      "en": "An exploration of quiet product expression. Matte surfaces contrast with brushed metal under soft studio light. A single acid-yellow detail suggests function. AI-generated concept imagery demonstrates product visualization; it is not a delivered 3D model."
+      "zh": "银灰与象牙白降低色彩刺激，柔光勾出耳垫厚度。把功能提示收进一小处荧光黄，让视线先停在耳罩上。",
+      "en": "Soft light reveals the cushioning against silver and ivory. A single acid-yellow cue keeps the controls visible without competing with the ear cups."
     },
     "cover": "assets/aura.webp",
     "coverSmall": "assets/aura-small.webp",
@@ -119,10 +141,32 @@
     ],
     "code": "3D / INDUSTRIAL",
     "outcome": {
-      "zh": "产出产品主视觉与材质氛围方向，用于展示作品集中的工业产品类别。",
-      "en": "A product key visual and material direction demonstrate the industrial product category."
+      "zh": "一张 AI 生成的产品概念主视觉，用于讨论材质与灯光方向。",
+      "en": "One AI-generated product concept for reviewing materials and lighting."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "还没戴上耳机，能先看见安静吗？",
+        "en": "Can you see quiet before you hear it?"
+      },
+      "audience": {
+        "zh": "通勤者挑耳机时，可能想在拥挤的车厢里留一点自己的时间。可从访谈和评价里核对，安静、佩戴舒适和便携，哪一点最影响选择。",
+        "en": "A commuter may want a few minutes of privacy on a crowded train. Interviews and reviews could show whether quiet, comfort or portability matters most."
+      },
+      "position": {
+        "zh": "把 AURA 放在日常通勤的场景里，主打片刻独处。降噪性能需要产品实测支持。",
+        "en": "Position AURA around a private moment on the commute. Any noise cancellation claim would need product testing."
+      },
+      "measure": {
+        "zh": "保持价格、文案和流量来源一致，随机展示参数主图或场景主图。先确认顾客读出了什么，再比较每百次商品页访问的加购次数。",
+        "en": "Randomly compare a specs-led image with a scene-led image at the same price, copy and traffic mix. Ask what each conveys, then compare add-to-cart actions per 100 product visits."
+      },
+      "next": {
+        "zh": "若访客理解了安静却仍担心夹耳，下一轮补充侧面佩戴图与耳垫尺寸，再观察相关咨询和加购变化。",
+        "en": "If quiet comes through but fit remains a concern, add a side view on a wearer and ear pad dimensions. Review fit questions and cart activity again."
+      }
+    }
   },
   {
     "id": "03",
@@ -147,8 +191,8 @@
       "FFmpeg"
     ],
     "summary": {
-      "zh": "一段由曲线、旋转与节奏构成的动态练习。以细线的层叠创造体积，让简单的图形拥有呼吸感。影片为本站制作的无声四秒演示。",
-      "en": "A motion study built from curves, rotation and rhythm. Layered lines create volume and a breathing quality from simple geometry. This silent four-second film was made for this demonstration."
+      "zh": "用层叠细线构成旋转体，让轮廓随节奏收放。橙红渐变和旋转方向保持一致，便于截取静帧。",
+      "en": "Layered curves expand and contract in a consistent direction. The orange-red gradient links moving footage to extracted stills."
     },
     "cover": "assets/pulse.webp",
     "coverSmall": "assets/pulse-small.webp",
@@ -186,10 +230,32 @@
     ],
     "code": "MOTION & VIDEO",
     "outcome": {
-      "zh": "完成 4 秒循环动画、静帧与本地 MP4 文件；点击画廊中的播放缩略图观看。",
-      "en": "A four-second motion loop, still frames and a local MP4. Select the play thumbnail in the gallery to watch."
+      "zh": "一段四秒无声循环影片和两幅静帧。",
+      "en": "A four-second silent loop and two stills."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "静音播放四秒，品牌还能被认出来吗？",
+        "en": "Can a brand be recognised in four silent seconds?"
+      },
+      "audience": {
+        "zh": "在静音浏览的场景里，观众可能只看到片段的一部分。旋转轨迹有机会比片尾署名更早被认出。",
+        "en": "Viewers watching silently may catch only part of the clip. A repeated motion might register before an end title."
+      },
+      "position": {
+        "zh": "为 PULSE 设计能在每次发布中重复使用的动态签名。",
+        "en": "Give PULSE a motion signature that can return in each release."
+      },
+      "measure": {
+        "zh": "分别展示带动态签名和普通淡入的短片，比较静音条件下的品牌辨认率，并记录每次替换内容的制作工时。",
+        "en": "Compare silent brand recognition against a simple fade-in. Track production time for each content change."
+      },
+      "next": {
+        "zh": "把同一动作套用到两支新品短片，检查哪些关键帧可复用，哪些需要按产品重画。",
+        "en": "Apply the motion to two launch clips and identify reusable keyframes and product-specific changes."
+      }
+    }
   },
   {
     "id": "04",
@@ -214,8 +280,8 @@
       "Digital composition"
     ],
     "summary": {
-      "zh": "为虚构空间工作室 STILL 构思的数字门面。用克制的字级、自然色彩与大幅场景图，让空间叙事在屏幕上延续。此处展示静态设计概念，没有对应的客户线上网站。",
-      "en": "A digital concept for the fictional spatial studio STILL. Restrained type, natural colors and generous imagery carry spatial storytelling onto the screen. These are static design concepts; no client website is associated with them."
+      "zh": "首屏用庭院横幅建立空间感，把标题、服务介绍和联系入口分出层次，留白延续建筑里的光感。",
+      "en": "A courtyard panorama sets the mood. Open spacing separates the promise, services and contact route while echoing the architecture."
     },
     "cover": "assets/still-web.webp",
     "coverSmall": "assets/still-web-small.webp",
@@ -253,10 +319,32 @@
     ],
     "code": "WEB DESIGN",
     "outcome": {
-      "zh": "完成首页概念与视觉语言延展，重点展示信息层级和内容节奏。",
-      "en": "A homepage concept and visual language study focused on information hierarchy and editorial rhythm."
+      "zh": "两幅网站静态概念稿，展示首页与视觉延展。",
+      "en": "Two static website concepts showing the homepage and its visual system."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "访客能看出这家空间工作室适合自己吗？",
+        "en": "Can visitors tell whether this studio fits their project?"
+      },
+      "audience": {
+        "zh": "准备委托住宅设计的人可能先看空间气质，再确认服务范围、预算和合作方式。",
+        "en": "Prospective homeowners may look for a visual fit before checking scope, budget and process."
+      },
+      "position": {
+        "zh": "把虚构工作室 STILL 的住宅设计方向概括为给日常生活留出余地。",
+        "en": "Position the fictional STILL studio around homes that leave room for everyday life."
+      },
+      "measure": {
+        "zh": "让潜在委托人看完首屏后描述服务，再尝试找到联系入口。若上线，可按统一标准记录符合服务范围的询盘占比。",
+        "en": "Ask prospects to describe the offer and find the contact route. After launch, track the share of enquiries that meet predefined fit criteria."
+      },
+      "next": {
+        "zh": "若访客只看出审美却说不出服务范围，先试一版带项目类型与地点的案例入口。",
+        "en": "If visitors recall the style but miss the offer, test project links labelled by type and location."
+      }
+    }
   },
   {
     "id": "05",
@@ -281,8 +369,8 @@
       "Art direction"
     ],
     "summary": {
-      "zh": "当金属、沙漠与水面相遇，熟悉的材料形成不熟悉的尺度。用 AI 探索超现实装置的光线与叙事，观察真实质感如何承载虚构空间。图像为 AI 生成。",
-      "en": "Metal, desert and water meet at an unfamiliar scale. An AI exploration of light and narrative in a surreal installation, studying how realistic textures can hold an imagined space. The image is AI-generated."
+      "zh": "把巨大的金属圆环放在沙漠与水面之间，用远处的人影建立尺度，让观众从真实材质中发现冲突。",
+      "en": "A distant figure sets the scale of a giant metal ring between desert and water. Realistic reflections make the contradiction visible."
     },
     "cover": "assets/elsewhere.webp",
     "coverSmall": "assets/elsewhere-small.webp",
@@ -311,10 +399,32 @@
     ],
     "code": "AI VISUAL",
     "outcome": {
-      "zh": "产出超现实场景主视觉，展示 AI 概念探索；不代表实际建成装置。",
-      "en": "A surreal key visual demonstrating AI concept exploration. The installation is imaginary."
+      "zh": "一幅 AI 生成的超现实装置概念图。",
+      "en": "One AI-generated concept for an imaginary installation."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "如何让人记住一场展览的主题？",
+        "en": "What makes an exhibition theme stick?"
+      },
+      "audience": {
+        "zh": "在密集的活动海报中，一个不合常理的尺度关系或许能引起好奇，但也可能盖过活动信息。",
+        "en": "An impossible shift in scale may spark curiosity in a crowded feed, yet distract from event details."
+      },
+      "position": {
+        "zh": "把虚构展览 ELSEWHERE 的主题定为在熟悉的环境里发现异样。",
+        "en": "Frame the fictional ELSEWHERE exhibition as a search for the uncanny in familiar places."
+      },
+      "measure": {
+        "zh": "对比两种信息层级的活动海报，隔一段时间询问展名和主题，再比较进入活动详情的比例。",
+        "en": "Compare two poster hierarchies. Check delayed recall of the title and theme alongside visits to the event page."
+      },
+      "next": {
+        "zh": "如果观众只记住圆环，把展名与圆环组合成固定构图再试。",
+        "en": "If visitors remember only the ring, lock the title to its silhouette in the next layout."
+      }
+    }
   },
   {
     "id": "06",
@@ -339,8 +449,8 @@
       "Art direction"
     ],
     "summary": {
-      "zh": "以一面圆洞墙、一棵树与一片静水，构想可供停留的庭院。用温暖材质与低角度光线建立空间层次。此图为 AI 生成的景观概念，并非建筑施工或实景摄影。",
-      "en": "A circular opening, a tree and still water form an imagined courtyard. Warm surfaces and low-angle light establish spatial layers. This AI-generated landscape concept is neither a construction design nor a photograph of a real site."
+      "zh": "用圆洞框住远景，用树影指向台阶。低角度光线让石材、水面和可停留的边界更清楚。",
+      "en": "A circular opening frames the distance. Shadows lead to the steps, and low light separates stone, water and the seating edge."
     },
     "cover": "assets/still.webp",
     "coverSmall": "assets/still-small.webp",
@@ -369,10 +479,32 @@
     ],
     "code": "3D / LANDSCAPE",
     "outcome": {
-      "zh": "完成一张庭院氛围概念图，用于展示景观方向与画面构图。",
-      "en": "One courtyard atmosphere concept demonstrating landscape direction and visual composition."
+      "zh": "一张 AI 生成的庭院氛围概念图，不作为施工依据。",
+      "en": "One AI-generated courtyard mood study for discussion, not construction."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "空间还没建成，客户怎样判断自己是否愿意停留？",
+        "en": "How can a client judge an unbuilt space?"
+      },
+      "audience": {
+        "zh": "看庭院方案时，客户可能更关心坐在哪、看向哪，以及午后有没有遮阴。",
+        "en": "Clients may want to know where they could sit, what they would see and where shade falls."
+      },
+      "position": {
+        "zh": "把静庭设想为一处能看水、停留和独处的日常庭院。",
+        "en": "Imagine a quiet courtyard for sitting alone by water."
+      },
+      "measure": {
+        "zh": "请看图者指出预想的行走路线和停留点，记录分歧。涉及日照和尺度的判断需要结合真实图纸复核。",
+        "en": "Ask viewers to trace their route and resting spots. Record disagreements and check dimensions and sunlight against architectural plans."
+      },
+      "next": {
+        "zh": "如果动线仍有歧义，下一轮补充入口视角和简化平面图。",
+        "en": "If the route is unclear, add an entrance view and simplified plan."
+      }
+    }
   },
   {
     "id": "07",
@@ -397,8 +529,8 @@
       "Digital composition"
     ],
     "summary": {
-      "zh": "从圆与弧线出发，构建一套可自由组合的图形语言。橙色与炭黑形成直接、有温度的对话。此项目为自主视觉练习。",
-      "en": "Circles and arcs become a modular visual language. Orange and charcoal create a direct, warm dialogue. This is a self-initiated graphic exercise."
+      "zh": "实心圆和开口圆弧交替排列。橙色保持温度，炭黑确保轮廓清楚，模块可以按活动重新组合。",
+      "en": "Alternate solid circles with open arcs. Warm orange and charcoal hold the shapes together as modules are rearranged."
     },
     "cover": "assets/common.webp",
     "coverSmall": "assets/common-small.webp",
@@ -427,10 +559,32 @@
     ],
     "code": "GRAPHIC DESIGN",
     "outcome": {
-      "zh": "完成模块化几何海报，展示可组合的基础视觉系统。",
-      "en": "A modular geometric poster demonstrating a flexible visual system."
+      "zh": "一幅模块化图形海报。",
+      "en": "One modular graphic poster."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "新品牌怎样让第一次接触的人感到亲近？",
+        "en": "How can a new brand feel welcoming on first contact?"
+      },
+      "audience": {
+        "zh": "假设这是一个社区活动品牌。初次参与者可能希望既能感到归属，又能看出每场活动的不同。",
+        "en": "For a hypothetical community programme, first-time visitors may want a sense of belonging and a clear distinction between events."
+      },
+      "position": {
+        "zh": "围绕共同参与设计标识，让不同活动共享一组图形。",
+        "en": "Build the identity around participation, using one family of shapes for different events."
+      },
+      "measure": {
+        "zh": "将不同活动的海报混在一起，请潜在参与者按主办方归组，再描述他们认为活动面向谁。",
+        "en": "Mix event posters and ask prospective attendees to group them by organiser and describe the intended audience."
+      },
+      "next": {
+        "zh": "如果系列感很强却分不清活动，保留圆弧，改变构图和标题层级。",
+        "en": "If events look too similar, keep the arcs while varying composition and title hierarchy."
+      }
+    }
   },
   {
     "id": "08",
@@ -455,8 +609,8 @@
       "Digital composition"
     ],
     "summary": {
-      "zh": "从 FORM 海报延伸出的字母标本研究。以深色版式重新观察字形、字距与视觉节奏，建立与主视觉呼应的辅助系统。",
-      "en": "A type specimen developed from the FORM poster. A dark layout revisits letterforms, spacing and rhythm, building a supporting system that echoes the key visual."
+      "zh": "将原海报的荧光黄从底色换成字色，沿用紧凑的粗体比例，并用字母表检查层级。",
+      "en": "Move yellow from the background into the letters, retain the bold proportions and check hierarchy with a type specimen."
     },
     "cover": "assets/form-detail.webp",
     "coverSmall": "assets/form-detail-small.webp",
@@ -494,9 +648,31 @@
     ],
     "code": "GRAPHIC DESIGN",
     "outcome": {
-      "zh": "完成深色字体标本与英文字母层级示例。",
-      "en": "A dark typographic specimen and alphabet hierarchy study."
+      "zh": "深色字体样张与原海报对照。",
+      "en": "A dark type specimen paired with the original poster."
     },
-    "demo": true
+    "demo": true,
+    "strategy": {
+      "question": {
+        "zh": "换了尺寸和底色，还是同一个品牌吗？",
+        "en": "Does the identity survive a change of format?"
+      },
+      "audience": {
+        "zh": "跨渠道看到同一品牌的人可能依靠字形比例和强调色建立联系。",
+        "en": "People may connect different channels through letter proportions and accent colour."
+      },
+      "position": {
+        "zh": "为 FORM 建立一套从海报延伸到小屏的排版规则。",
+        "en": "Give FORM a type system that can move from posters to small screens."
+      },
+      "measure": {
+        "zh": "让不同成员按规范制作同一组物料，记录首次交付用时、返工次数和不一致之处。",
+        "en": "Have different team members produce the same set of assets. Record time to first draft, revisions and inconsistencies."
+      },
+      "next": {
+        "zh": "把反复出错的字号和边距写入模板，下批按同样的任务再比较。",
+        "en": "Build recurring size and spacing corrections into templates and repeat the exercise."
+      }
+    }
   }
 ]

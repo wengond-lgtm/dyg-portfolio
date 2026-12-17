@@ -7,7 +7,7 @@ const root = document.documentElement;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let lang = root.lang === 'en' ? 'en' : 'zh';
 let projects = [], profile = {}, currentProject = null, mediaIndex = 0, dialogSequence = [], media = [];
-let missingTranslation = false, returnFocus = null, scrollPosition = 0, toastTimer, renderVersion = 0;
+let profileFallback = false, missingTranslation = false, returnFocus = null, scrollPosition = 0, toastTimer, renderVersion = 0;
 let category = 'all', subcategory = 'all', tag = 'all', featuredOnly = true, visibleProjects = [];
 const dialog = $('#project-dialog');
 const t = key => messages[lang][key] ?? messages.en[key] ?? key;
@@ -44,6 +44,7 @@ $('#theme-toggle').addEventListener('click', async event => {
   } catch { apply(); }
 });
 function updateInterface() {
+  missingTranslation = false;
   root.lang = lang === 'zh' ? 'zh-CN' : 'en';
   $$('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.title = t('metaTitle'); $('meta[name="description"]').content = t('metaDescription');
@@ -51,10 +52,17 @@ function updateInterface() {
   const ariaMap = {'#menu-toggle':'menu','#dialog-close':'close','#gallery-prev':'prevImage','#gallery-next':'nextImage','#zoom-image':'zoom','#copy-email':'copyEmail','#category-filters':'categoryLabel','#subcategories':'subcategoryLabel','#tag-filter':'tagFilter','.main-nav':'navLabel','.side-rail':'sectionNav','.about-art':'monogram'};
   Object.entries(ariaMap).forEach(([sel,key]) => $(sel).setAttribute('aria-label',t(key)));
   $$('.wordmark').forEach(el => el.setAttribute('aria-label','DYG — '+t('home')));
-  $$('.side-rail nav a').forEach((el,i)=>el.setAttribute('aria-label',[t('navWork'),t('disciplinesLabel'),t('navAbout'),t('navContact')][i]));
+  $$('.side-rail a').forEach(a => a.setAttribute('aria-label', t(a.dataset.label)));
   const years = projects.map(p => Number(p.year)).filter(Number.isFinite);
   if (years.length) $('#years').textContent = [...new Set([Math.min(...years),Math.max(...years)])].join(' — ');
-  updateThemeButton(); renderFilters(); renderDisciplines(); renderProfile();
+  updateThemeButton();
+  renderFilters();
+  renderDisciplines();
+  renderProfile();
+  renderNeeds();
+  renderApproach();
+  renderPlans();
+  profileFallback = missingTranslation;
 }
 $('#language-toggle').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh'; persist('dyg-lang', lang); updateInterface(); renderProjects(false);
@@ -106,15 +114,125 @@ window.addEventListener('scroll', trackSection, {passive:true});
 window.addEventListener('resize', trackSection);
 new ResizeObserver(trackSection).observe($('#main'));
 
+let selectedNeed = -1;
+let processStep = 0;
+
+function enquiryLink(topic) {
+  const subject = [t('mailSubject'), topic].filter(Boolean).join(' · ');
+  return 'mailto:' + profile.email + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(t('mailBody'));
+}
+
+function renderNeeds() {
+  const items = profile.challenges || [];
+  $('#challenges').hidden = !items.length;
+  $('#need-options').innerHTML = items.map((item, i) =>
+    `<button data-need="${i}" aria-controls="need-response" aria-expanded="false">${esc(local(item.label))}</button>`
+  ).join('');
+  showNeed(selectedNeed);
+}
+
+function showNeed(index) {
+  selectedNeed = index;
+  const item = profile.challenges?.[index];
+  const response = $('#need-response');
+  $$('#need-options button').forEach((button, i) => {
+    button.setAttribute('aria-expanded', String(i === index));
+  });
+  response.hidden = !item;
+  if (!item) return;
+  const example = projects.find(p => p.slug === item.project);
+  const plan = profile.plans?.find(p => p.id === item.plan);
+  const preview = example && safeUrl(example.coverSmall || example.cover, {local:true});
+  response.innerHTML = `
+    <div>
+      <h3>${esc(local(item.question))}</h3>
+      <p>${esc(local(item.answer))}</p>
+      ${plan ? `<a class="text-button" href="#plan-${esc(plan.id)}">${t('matchPlan')} · ${esc(local(plan.title))}</a>` : ''}
+    </div>
+    ${preview ? `<button class="case-shortcut" data-project="${esc(example.slug)}">
+      <img src="${esc(preview)}" width="140" height="100" loading="lazy" alt="">
+      <span>${t('relatedCase')}<strong>${esc(local(example.title))}</strong></span>
+    </button>` : ''}`;
+}
+$('#need-options').addEventListener('click', event => {
+  const button = event.target.closest('[data-need]');
+  if (!button) return;
+  const index = Number(button.dataset.need);
+  showNeed(index === selectedNeed ? -1 : index);
+});
+
+// Trace the outline of the eight rays in the DYG mark, then fan out the layers.
+function buildProcessMark() {
+  const points = [];
+  for (let i = 0; i < 8; i++) {
+    const angle = i * Math.PI / 4;
+    for (const [x, y] of [[110,-19], [110,19], [19 / Math.tan(Math.PI/8),19]]) {
+      points.push([x*Math.cos(angle) - y*Math.sin(angle), x*Math.sin(angle) + y*Math.cos(angle)]);
+    }
+  }
+  $('#process-star').innerHTML = Array.from({length: 13}, (_, i) =>
+    `<polygon points="${points.join(' ')}" style="--layer:${i}"/>`
+  ).join('');
+}
+buildProcessMark();
+
+function renderApproach() {
+  const steps = profile.approach || [];
+  $('#approach').hidden = !steps.length;
+  $('#process-list').innerHTML = steps.map((step, i) => `
+    <details name="process" data-step="${i}" ${i === processStep ? 'open' : ''}>
+      <summary><span>${pad(i+1)}</span>${esc(local(step.title))}</summary>
+      <div class="step-copy">
+        <p>${esc(local(step.body))}</p>
+        <p><b>${t('deliverable')}</b>${esc(local(step.output))}</p>
+      </div>
+    </details>`).join('');
+}
+$('#process-list').addEventListener('toggle', event => {
+  if (!event.target.open) return;
+  processStep = Number(event.target.dataset.step);
+  $('#process-star').style.setProperty('--turn', (processStep + 1) * 1.4 + 'deg');
+}, true);
+
+function renderPlans() {
+  const plans = profile.plans || [];
+  $('#partnership').hidden = !plans.length;
+  $('#plans').innerHTML = plans.map(plan => {
+    const title = local(plan.title);
+    const label = lang === 'zh' ? t('enquire') + title : t('enquire') + ' ' + title.toLowerCase();
+    return `<article class="plan" id="plan-${esc(plan.id)}" tabindex="-1">
+      <span class="cadence">${esc(local(plan.cadence))}</span>
+      <h3>${esc(title)}</h3>
+      <p>${esc(local(plan.fit))}</p>
+      <ul>${plan.outputs.map(output => `<li>${esc(local(output))}</li>`).join('')}</ul>
+      <a class="text-button" href="${esc(enquiryLink(title))}">${esc(label)}</a>
+    </article>`;
+  }).join('');
+}
+
+function renderCaseStudy(p) {
+  const study = p.strategy;
+  const block = key => study?.[key]
+    ? `<h3>${t(key)}</h3><p>${esc(local(study[key]))}</p>` : '';
+  $('#case-intro').innerHTML = study
+    ? `<p class="case-question">${esc(local(study.question))}</p>${block('audience')}${block('position')}` : '';
+  $('#case-review').innerHTML = study
+    ? `${block('measure')}${block('next')}${p.demo ? `<small>${t('proposal')}</small>` : ''}` : '';
+  $('#decision-label').hidden = !study;
+  $('.case-facts').open = !study;
+  $('#case-inquiry').href = enquiryLink(local(p.title));
+}
+
 function renderProfile() {
   const withLineBreaks = value => esc(value).replace(/\r\n?|\n|\\n/g, '<br>');
   const email = profile.email || 'hello@example.com';
-  $('#email-link').textContent = email; $('#email-link').href = 'mailto:' + email;
+  $('#email-link').textContent = email; $('#email-link').href = profile.email ? enquiryLink() : 'mailto:' + email;
   $('#social-links').replaceChildren();
   (profile.socials || []).forEach(s => {
-    if (!safeUrl(s.url)) return;
+    if (s.demo || !safeUrl(s.url)) return;
     const a = document.createElement('a'); a.href = s.url; a.target='_blank'; a.rel='noopener noreferrer';
-    a.textContent = `${s.name}${s.demo ? ` (${t('example')})` : ''}`; $('#social-links').append(a);
+    a.textContent = s.name; $('#social-links').append(a);
   });
   if (profile.bio) $('.about-copy > [data-i18n="aboutBody"]').textContent = local(profile.bio);
   if (profile.bioTwo) $('.about-copy > [data-i18n="aboutBodyTwo"]').textContent = local(profile.bioTwo);
@@ -137,8 +255,8 @@ function renderFilters() {
   $('#subcategories').hidden = category !== '3d';
   $('#tag-filter').value = tag;
   $('.tag-filter').classList.toggle('filtered', tag !== 'all');
-  $('#work-title').textContent = featuredOnly ? 'Selected Work' : (category === 'all' && tag === 'all' ? 'All Work' : 'Work');
-  $('#work-title').setAttribute('aria-label', featuredOnly ? t('selectedLabel') : t('workLabel'));
+  const heading = category === 'all' && tag === 'all' ? 'allWork' : 'workLabel';
+  $('#work-title').textContent = t(featuredOnly ? 'selectedLabel' : heading);
   $('#reset-filters').hidden = category === 'all' && tag === 'all' && subcategory === 'all';
   $('#view-all [data-i18n]').textContent = t(featuredOnly ? 'viewAll' : 'viewFeatured');
   $('#all-count').textContent = pad(featuredOnly ? projects.length : projects.filter(p=>p.featured).length);
@@ -155,11 +273,12 @@ async function renderProjects(animate=true) {
   grid.setAttribute('aria-busy','true');
   if (animate && !motion.matches) { grid.classList.add('filtering'); await new Promise(r=>setTimeout(r,150)); }
   if (version !== renderVersion) return;
-  missingTranslation = false;
+  missingTranslation = profileFallback;
   visibleProjects = filterProjects(projects,{category,subcategory,tag,featuredOnly});
   grid.innerHTML = visibleProjects.map(p => {
     const name = local(p.title), cat = categories.find(c=>c.id===p.category)?.[lang] || p.category;
     const label = [cat, p.subcategory ? t(p.subcategory) : tags[p.tags[0]]?.[lang]].filter(Boolean).join('  /  ');
+    const question = p.strategy?.question ? local(p.strategy.question) : '';
     const cover = safeUrl(p.cover,{local:true}) || asset('assets/og.webp');
     return `<article class="project-card reveal" data-kind="${esc(p.category)}">
       <button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}">
@@ -170,7 +289,11 @@ async function renderProjects(animate=true) {
           ${p.videoUrl?`<span class="video-indicator">${icon('play')}</span>`:''}
         </div>
         <div class="card-caption">
-          <div><h3>${esc(name)}</h3><p>${esc(label)}</p></div>
+          <div>
+            <h3>${esc(name)}</h3>
+            ${question ? `<p class="case-prompt">${esc(question)}</p>` : ''}
+            <p>${esc(label)}${p.demo ? ' · ' + t('concept') : ''}</p>
+          </div>
           <span class="card-year">${esc(p.year)}</span>
         </div>
       </button>
@@ -178,6 +301,7 @@ async function renderProjects(animate=true) {
   }).join('');
   grid.setAttribute('aria-busy','false'); grid.classList.remove('filtering');
   $('#empty-state').hidden = visibleProjects.length !== 0;
+  $('.work-footer [data-i18n="demoNotice"]').hidden = !visibleProjects.some(p => p.demo);
   $('#project-count').innerHTML = `<span aria-hidden="true">(${pad(visibleProjects.length)})</span><span class="sr-only">${visibleProjects.length} ${t('projects')}</span>`;
   observeReveals();
   $('#content-warning').textContent = t('fallback'); $('#content-warning').hidden = !missingTranslation;
@@ -196,9 +320,10 @@ $('#view-all').addEventListener('click',async () => {
   $('#work').scrollIntoView({block:'start'});
   $('#category-filters button').focus({preventScroll:true});
 });
-$('#project-grid').addEventListener('click',e=>{
+$('#main').addEventListener('click',e=>{
   const b=e.target.closest('[data-project]');if(!b)return;
-  returnFocus=b;dialogSequence=visibleProjects.slice();
+  returnFocus = b;
+  dialogSequence = b.closest('#project-grid') ? visibleProjects.slice() : projects.slice();
   history.pushState({dygDialog:true},'',`#project/${encodeURIComponent(b.dataset.project)}`);syncHash();
 });
 function lockPage() { scrollPosition=window.scrollY;document.body.style.position='fixed';document.body.style.top=`-${scrollPosition}px`;document.body.style.width='100%'; }
@@ -208,6 +333,7 @@ function closeDialogUI() {
   if (!dialog.open) return;
   stopVideo();dialog.close();currentProject=null;unlockPage();
   const target=returnFocus?.isConnected?returnFocus:$('#project-grid .card-button');target?.focus({preventScroll:true});
+  returnFocus = null;
 }
 function requestClose() {
   if (history.state?.dygDialog) history.back();
@@ -218,7 +344,11 @@ function syncHash() {
   if (!slug) {closeDialogUI();return;}
   const p=projects.find(item=>item.slug===slug);
   if(!p){notify(t('notFound'));history.replaceState(null,'','#work');closeDialogUI();return;}
-  if (!dialog.open) {returnFocus=document.activeElement;lockPage();dialog.showModal();}
+  if (!dialog.open) {
+    if (!returnFocus?.isConnected) returnFocus = document.activeElement;
+    lockPage();
+    dialog.showModal();
+  }
   if (!dialogSequence.some(x=>x.id===p.id)) dialogSequence=projects.slice();
   currentProject=p;mediaIndex=0;renderDialog();dialog.scrollTop=0;$('#dialog-close').focus({preventScroll:true});
 }
@@ -226,6 +356,7 @@ function renderDialog() {
   missingTranslation=false;const p=currentProject;
   $('#dialog-title').textContent=local(p.title);
   $('#dialog-summary').textContent=local(p.summary);
+  renderCaseStudy(p);
   $('#dialog-category').textContent=(categories.find(c=>c.id===p.category)?.[lang]||p.category)+(p.subcategory?' / '+t(p.subcategory):'');
   $('#dialog-demo').hidden=!p.demo;
   $('#dialog-position').textContent=`${pad(dialogSequence.findIndex(x=>x.id===p.id)+1)} / ${pad(dialogSequence.length)}`;
@@ -272,7 +403,7 @@ dialog.addEventListener('cancel',e=>{e.preventDefault();requestClose();});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)requestClose();}});
 dialog.addEventListener('keydown',e=>{
   if(e.key==='Tab'){
-    const focusable=[...dialog.querySelectorAll('button:not(:disabled), a[href], video[controls], [tabindex="0"]')].filter(el=>!el.closest('[hidden]')&&el.getClientRects().length);
+    const focusable=[...dialog.querySelectorAll('button:not(:disabled), a[href], summary, video[controls], [tabindex="0"]')].filter(el=>!el.closest('[hidden]')&&el.getClientRects().length);
     const first=focusable[0],last=focusable.at(-1);
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
   }

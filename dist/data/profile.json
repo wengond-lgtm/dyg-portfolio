@@ -2,20 +2,20 @@
   "brand": "DYG.",
   "demo": false,
   "name": {
-    "zh": "设计有逻辑，\\n表达有个性。",
-    "en": "Clear thinking.\\nDistinct expression."
+    "zh": "设计从一个问题开始。",
+    "en": "Design starts with a question."
   },
   "bio": {
-    "zh": "你好，我是 DYG，一名探索多种媒介的独立视觉创作者。我相信好的设计始于一个准确的问题，在理性与直觉之间，找到恰到好处的表达。",
-    "en": "Hello, I’m DYG, an independent visual creator working across mediums. I believe good design starts with the right question, finding its voice somewhere between reason and intuition."
+    "zh": "我是 DYG，独立视觉设计师。每次开始设计，我都想先弄清楚一件事：当顾客把你的产品和另一款放在一起时，什么会让他们选你？",
+    "en": "I’m DYG, an independent visual designer. My first question is simple. When someone puts your product next to an alternative, what would make them choose yours?"
   },
   "bioTwo": {
-    "zh": "从品牌的第一印象，到产品的一束光，再到屏幕上的一次交互，我关心细节，更关心设计如何被理解与感受。",
-    "en": "From a brand’s first impression to light on an object and an interaction on screen, I care about the details — and how design is understood and felt."
+    "zh": "我会和你一起看顾客的原话、竞品的表达和真实的购买场景，把值得强调的差异做成品牌标志、产品画面和网站。下一次上新时，我们再对照反馈，决定哪些值得沿用，哪些需要重做。",
+    "en": "We’ll look at customers’ own words, competing offers and where people buy. That guides the identity, product imagery and website. Before the next launch, we’ll review the response and decide what to keep or change."
   },
   "services": {
-    "zh": "品牌视觉 / 产品可视化 / 动态影像\\n数字体验 / AI 创意探索",
-    "en": "Visual identity / Product visualization / Motion\\nDigital experiences / AI exploration"
+    "zh": "品牌定位与视觉识别 / 产品发布与网站设计\\n持续创意支持与效果复盘",
+    "en": "Brand positioning and identity / Product launches and websites\\nOngoing design and performance reviews"
   },
   "email": "wengond@gmail.com",
   "socials": [
@@ -28,6 +28,263 @@
       "name": "Dribbble",
       "url": "https://dribbble.com/",
       "demo": true
+    }
+  ],
+  "challenges": [
+    {
+      "label": {
+        "zh": "新品牌起步",
+        "en": "Starting out"
+      },
+      "question": {
+        "zh": "新品牌先争取哪一群顾客？",
+        "en": "Who should a new brand reach first?"
+      },
+      "answer": {
+        "zh": "从一个具体的购买场景入手，比较顾客已经在用的替代品。先写清楚服务谁、解决什么问题、凭什么让人相信，再确定名字和视觉方向。",
+        "en": "Start with one buying occasion and the alternatives people use today. Define the audience, the problem and a credible promise before choosing a name or visual direction."
+      },
+      "project": "common-ground",
+      "plan": "foundation"
+    },
+    {
+      "label": {
+        "zh": "品牌容易混淆",
+        "en": "Standing apart"
+      },
+      "question": {
+        "zh": "遮住标志，顾客还认得出你吗？",
+        "en": "Would people recognise the brand without its logo?"
+      },
+      "answer": {
+        "zh": "把品牌和竞品的海报并排，找出大家都在用的颜色、构图和话术。选出一个值得长期保留的识别特征，试着用它做一整套物料。",
+        "en": "Compare posters side by side. Look for colours, compositions and claims everyone shares, then try one distinctive cue across a family of materials."
+      },
+      "project": "form-follows-feeling",
+      "plan": "evolution"
+    },
+    {
+      "label": {
+        "zh": "产品卖点说不清",
+        "en": "Product benefits"
+      },
+      "question": {
+        "zh": "参数写得很全，顾客为什么还在犹豫？",
+        "en": "What is a spec sheet leaving unanswered?"
+      },
+      "answer": {
+        "zh": "从评价和售前咨询里找出最常见的顾虑，挑一个有产品证据支持的卖点。用一张主图讲使用感受，用细节图回答疑问，再比较不同版本的加购表现。",
+        "en": "Start with recurring objections in reviews and sales enquiries. Choose one benefit the product can support, show the experience in the lead image and answer doubts in the details. Compare add-to-cart rates."
+      },
+      "project": "aura-headphones",
+      "plan": "evolution"
+    },
+    {
+      "label": {
+        "zh": "渠道形象不一",
+        "en": "Consistency"
+      },
+      "question": {
+        "zh": "官网、电商和社交页面像三家品牌？",
+        "en": "Does each channel look like a different brand?"
+      },
+      "answer": {
+        "zh": "抽取同一款产品在三个渠道的页面，确定必须一致的字体、色彩和图像风格。再按各渠道的阅读距离与购买任务，分别设计可复用的模板。",
+        "en": "Compare the same product across three channels. Decide which type, colour and image cues must stay consistent, then adapt reusable layouts to what people need to do on each channel."
+      },
+      "project": "form-system",
+      "plan": "evolution"
+    },
+    {
+      "label": {
+        "zh": "持续上新",
+        "en": "Repeat launches"
+      },
+      "question": {
+        "zh": "下次上新，哪些素材还能接着用？",
+        "en": "What can we reuse for the next launch?"
+      },
+      "answer": {
+        "zh": "按上新日历梳理高频需求，先搭建可替换产品和文案的模板。每轮记录制作时间、返工原因与市场反馈，更新下一批素材的制作规则。",
+        "en": "Map repeated tasks to the release calendar. Build templates with swappable products and copy. Track turnaround, revisions and customer response to improve the next batch."
+      },
+      "project": "pulse-motion",
+      "plan": "ongoing"
+    }
+  ],
+  "approach": [
+    {
+      "title": {
+        "zh": "明确问题",
+        "en": "Define the problem"
+      },
+      "body": {
+        "zh": "先看顾客在哪一步停下。是没看懂产品，还是看懂了却不信？和团队选定这次设计要改变的一个行为。",
+        "en": "Where do people stop? Do they misunderstand the offer or doubt it? Agree on one behaviour the design should help change."
+      },
+      "output": {
+        "zh": "项目目标、当前基准与判断标准",
+        "en": "A brief, a baseline and a success measure"
+      }
+    },
+    {
+      "title": {
+        "zh": "听顾客怎么说",
+        "en": "Listen to customers"
+      },
+      "body": {
+        "zh": "一起看访谈、商品评价和客服记录。把顾客的原话按购买动机和顾虑归类，标明还需要求证的推测。",
+        "en": "Read interview notes, reviews and support conversations. Group customer language by motive and objection, separating observations from open questions."
+      },
+      "output": {
+        "zh": "购买动机与顾虑清单",
+        "en": "A map of buying motives and objections"
+      }
+    },
+    {
+      "title": {
+        "zh": "找到选择理由",
+        "en": "Choose a position"
+      },
+      "body": {
+        "zh": "对照顾客会考虑的其他选择，筛掉同行都在说的空话，找出产品可以证明、顾客又在意的差异。",
+        "en": "Compare real alternatives and set aside generic claims. Pick a difference that matters to buyers and that the product can substantiate."
+      },
+      "output": {
+        "zh": "定位陈述、核心卖点与支持证据",
+        "en": "A positioning statement and reasons to believe"
+      }
+    },
+    {
+      "title": {
+        "zh": "把定位变成画面",
+        "en": "Set the visual direction"
+      },
+      "body": {
+        "zh": "用同一份内容试排两种方向，分别说明字体、色彩和构图要让顾客先看到什么。",
+        "en": "Lay out the same content in two directions. Explain how type, colour and composition guide what people notice first."
+      },
+      "output": {
+        "zh": "视觉方向对比与取舍依据",
+        "en": "Two visual routes and the rationale for choosing one"
+      }
+    },
+    {
+      "title": {
+        "zh": "落到购买场景",
+        "en": "Design for the channel"
+      },
+      "body": {
+        "zh": "在真实的商品缩略图、手机首屏或门店物料上检查识别度与可读性，交付团队能继续使用的文件。",
+        "en": "Check recognition and legibility in a product thumbnail, mobile screen or retail display. Hand over files the team can use again."
+      },
+      "output": {
+        "zh": "渠道成品、源文件与使用规范",
+        "en": "Channel assets, source files and usage guidance"
+      }
+    },
+    {
+      "title": {
+        "zh": "复盘，再决定",
+        "en": "Review and refine"
+      },
+      "body": {
+        "zh": "把发布后的反馈与原先的目标对照。记录价格、流量来源和促销变化，区分可以判断的结果与还需验证的猜测。",
+        "en": "Compare feedback with the original goal, noting changes in price, traffic sources and promotions. Separate defensible findings from what still needs testing."
+      },
+      "output": {
+        "zh": "保留项、调整项与下一轮验证计划",
+        "en": "What to keep, what to change and what to test next"
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "foundation",
+      "title": {
+        "zh": "品牌建立",
+        "en": "Brand foundations"
+      },
+      "cadence": {
+        "zh": "项目制",
+        "en": "One project"
+      },
+      "fit": {
+        "zh": "准备第一次上市，需要明确目标顾客和品牌承诺。",
+        "en": "For a first launch that needs a clear audience and promise."
+      },
+      "outputs": [
+        {
+          "zh": "定位梳理与竞品对照",
+          "en": "Positioning and competitive review"
+        },
+        {
+          "zh": "标志、字体与色彩系统",
+          "en": "Logo, type and colour system"
+        },
+        {
+          "zh": "首批应用与使用手册",
+          "en": "Launch assets and a brand guide"
+        }
+      ]
+    },
+    {
+      "id": "evolution",
+      "title": {
+        "zh": "品牌升级",
+        "en": "Brand refresh"
+      },
+      "cadence": {
+        "zh": "分阶段合作",
+        "en": "Phased engagement"
+      },
+      "fit": {
+        "zh": "已有顾客和销售渠道，需要解决一个具体的识别或购买障碍。",
+        "en": "For an existing brand with a specific recognition or buying problem."
+      },
+      "outputs": [
+        {
+          "zh": "现有触点与顾客反馈分析",
+          "en": "Audit of customer touchpoints and feedback"
+        },
+        {
+          "zh": "关键页面或产品主视觉试版",
+          "en": "Pilot page or product campaign visual"
+        },
+        {
+          "zh": "验证方向后再扩展到其他渠道",
+          "en": "Rollout after reviewing the pilot"
+        }
+      ]
+    },
+    {
+      "id": "ongoing",
+      "title": {
+        "zh": "长期创意合作",
+        "en": "Creative partnership"
+      },
+      "cadence": {
+        "zh": "按月或按季度",
+        "en": "Monthly or quarterly"
+      },
+      "fit": {
+        "zh": "持续上新或投放，需要让下一轮用上这一轮的经验。",
+        "en": "For frequent launches where each round should inform the next."
+      },
+      "outputs": [
+        {
+          "zh": "上新日历与创意优先级",
+          "en": "Release calendar and creative priorities"
+        },
+        {
+          "zh": "产品图、广告与视频的滚动制作",
+          "en": "Recurring product, ad and video production"
+        },
+        {
+          "zh": "效果复盘与品牌素材库维护",
+          "en": "Performance reviews and asset library updates"
+        }
+      ]
     }
   ]
 }

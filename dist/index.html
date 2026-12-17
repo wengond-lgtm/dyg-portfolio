@@ -6,12 +6,12 @@
   <script>
     (() => { let theme, lang; try { theme = localStorage.getItem('dyg-theme'); lang = localStorage.getItem('dyg-lang'); } catch {} document.documentElement.dataset.theme = /^(light|dark)$/.test(theme) ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN'; })();
   </script>
-  <title>DYG. — 独立视觉设计师 · 个人作品集</title>
-  <meta name="description" content="DYG. 独立视觉设计作品集。探索平面设计、3D 渲染、动态影像、网站设计与 AI 视觉的交汇。当前作品为概念演示。">
+  <title>DYG. — 品牌策略与视觉设计</title>
+  <meta name="description" content="我是 DYG，独立视觉设计师。通过品牌定位、产品视觉与网站设计，让顾客看懂选择你的理由。浏览概念案例、设计方法与长期合作方式。">
   <meta name="theme-color" content="#f8f8f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DYG. — Ideas into impact.">
-  <meta property="og:description" content="Independent visual design. Identity, objects, motion, digital & new possibilities.">
+  <meta property="og:description" content="我是 DYG，独立视觉设计师。通过品牌定位、产品视觉与网站设计，让顾客看懂选择你的理由。浏览概念案例、设计方法与长期合作方式。">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -21,15 +21,22 @@
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
   <aside class="side-rail" aria-label="章节导航" hidden>
     <nav>
-      <a href="#work">01</a><a href="#disciplines">02</a><a href="#about">03</a><a href="#contact">04</a>
+      <a href="#challenges" data-label="navChallenges">01</a>
+      <a href="#work" data-label="navWork">02</a>
+      <a href="#approach" data-label="navApproach">03</a>
+      <a href="#disciplines" data-label="disciplinesLabel">04</a>
+      <a href="#partnership" data-label="navPlans">05</a>
+      <a href="#about" data-label="navAbout">06</a>
+      <a href="#contact" data-label="navContact">07</a>
     </nav>
   </aside>
   <div class="site-shell" id="home">
     <header class="site-header wrap">
       <a href="#home" class="wordmark" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a>
       <nav id="navigation" class="main-nav" aria-label="主导航">
-        <a href="#work" data-i18n="navWork">作品</a>
-        <a href="#disciplines" data-i18n="navDisciplines">领域</a>
+        <a href="#work" data-i18n="navWork">案例</a>
+        <a href="#approach" data-i18n="navApproach">方法</a>
+        <a href="#partnership" data-i18n="navPlans">合作</a>
         <a href="#about" data-i18n="navAbout">关于</a>
         <a href="#contact" data-i18n="navContact">联系</a>
       </nav>
@@ -60,14 +67,24 @@
           </svg>
         </div>
         <div class="hero-bottom">
-          <p class="hero-intro" data-i18n="heroIntro">我是 DYG，独立视觉设计师。<br>专注于品牌视觉、三维渲染与数字体验。</p>
-          <a href="#work" class="explore-link"><svg aria-hidden="true"><use href="assets/icons.svg#grid"></use></svg><span data-i18n="explore">浏览作品</span></a>
+          <p class="hero-intro" data-i18n="heroIntro">我是 DYG，专注品牌策略与视觉设计。<br>我帮你找到顾客选择你的理由，用设计讲清楚。</p>
+          <div class="hero-actions">
+            <a href="#work" class="explore-link"><svg aria-hidden="true"><use href="assets/icons.svg#grid"></use></svg><span data-i18n="explore">查看案例</span></a>
+            <a href="#contact" class="text-button" data-i18n="talk">聊聊你的品牌</a>
+          </div>
         </div>
+      </section>
+      <section class="challenges wrap" id="challenges" aria-labelledby="needs-title">
+        <div class="need-bar">
+          <h2 id="needs-title" data-i18n="needsTitle">你的品牌遇到了什么问题？</h2>
+          <div id="need-options" role="group" aria-labelledby="needs-title"></div>
+        </div>
+        <div id="need-response" hidden></div>
       </section>
       <section class="work-section wrap" id="work" aria-labelledby="work-title">
         <div class="work-tools">
           <div class="work-heading">
-            <h2 id="work-title">Selected Work</h2>
+            <h2 id="work-title" data-i18n="selectedLabel">精选案例</h2>
             <span class="project-count" id="project-count" aria-live="polite"></span>
           </div>
           <div id="category-filters" class="category-filters" role="group" aria-label="作品分类"></div>
@@ -83,28 +100,64 @@
         </div>
         <p id="content-warning" class="content-warning" role="status" hidden></p>
         <div id="project-grid" class="project-grid" aria-live="polite" aria-busy="true"></div>
-        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">( 0 )</span><h3 data-i18n="emptyTitle">还没有这样的组合</h3><p data-i18n="emptyText">换个标签，可能会有新的发现。</p><button class="pill-button" id="empty-reset" data-i18n="viewAll">查看全部作品</button></div>
-        <div class="work-footer"><p data-i18n="demoNotice">概念演示作品 · 非真实商业委托</p><button id="view-all" class="pill-button"><span data-i18n="viewAll">查看全部作品</span><span class="button-count" id="all-count">08</span></button></div>
+        <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">( 0 )</span><h3 data-i18n="emptyTitle">还没有这样的组合</h3><p data-i18n="emptyText">换个标签，可能会有新的发现。</p><button class="pill-button" id="empty-reset" data-i18n="viewAll">查看全部案例</button></div>
+        <div class="work-footer"><p data-i18n="demoNotice">概念案例展示设计思路，验证计划尚未实施。</p><button id="view-all" class="pill-button"><span data-i18n="viewAll">查看全部案例</span><span class="button-count" id="all-count">08</span></button></div>
+      </section>
+      <section id="approach" class="approach wrap" aria-labelledby="approach-title">
+        <div class="section-heading reveal">
+          <h2 id="approach-title" data-i18n="processTitle">我如何做设计决策</h2>
+        </div>
+        <div class="process-layout">
+          <div class="process-art reveal" aria-hidden="true">
+            <svg viewBox="-155 -155 310 310" id="process-star"></svg>
+          </div>
+          <div id="process-list"></div>
+        </div>
       </section>
       <section class="disciplines-section wrap" id="disciplines" aria-labelledby="disciplines-title">
         <div class="section-heading reveal">
-          <h2 id="disciplines-title">Disciplines</h2>
-          <p class="section-note" data-i18n="disciplinesLabel">创作领域</p>
+          <h2 id="disciplines-title" data-i18n="disciplineTitle">专业能力</h2>
+
         </div>
         <div id="discipline-list" class="discipline-list"></div>
       </section>
+      <section class="partnership wrap" id="partnership" aria-labelledby="plans-title">
+        <div class="section-heading reveal">
+          <h2 id="plans-title" data-i18n="planTitle">选择适合你的合作方式</h2>
+          <p class="section-note" data-i18n="planIntro">可以从一个具体问题开始。</p>
+        </div>
+        <div id="plans"></div>
+        <details class="cycle" open>
+          <summary><span data-i18n="ongoingTitle">这次上新，能为下次留下什么？</span></summary>
+          <p data-i18n="ongoingIntro">以 AURA 耳机为例。假设顾客想在通勤时享受片刻安静，却又担心戴久了夹耳。</p>
+          <ol>
+            <li><h3 data-i18n="cycleOne">发布前</h3><p data-i18n="before">做两版主图，一版突出参数，一版呈现通勤场景。约定测试周期和加购率的计算方式，让同一渠道的访客随机看到其中一版。</p></li>
+            <li><h3 data-i18n="cycleTwo">上线后</h3><p data-i18n="after">对照加购率和售前咨询。如果顾客看懂了卖点，却还在问「戴久了夹耳吗」，就补上侧面佩戴图和耳垫尺寸。</p></li>
+            <li><h3 data-i18n="cycleThree">下次上新</h3><p data-i18n="later">把验证有效的构图存成模板，把常见顾虑写进拍摄清单。下一款耳机沿用这套资料，再看加购率、制作工时和返工次数。</p></li>
+          </ol>
+        </details>
+        <p class="scope" data-i18n="scope">每期开始前，双方确认交付清单、数量、修改轮次、响应时间和复盘日期。期末一起决定下一轮保留、调整或暂停哪些工作。</p>
+      </section>
       <section class="about-section wrap" id="about" aria-labelledby="about-title">
         <div class="about-art reveal" role="img" aria-label="DYG personal monogram"><div class="art-top"><span>THE PERSON<br>BEHIND THE PIXELS.</span><span>© DYG.</span></div><div class="monogram">d<svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg></div><div class="art-bottom"><span>THINK CLEAR.<br>MAKE BOLD.</span><span class="art-grid" aria-hidden="true">▦</span></div></div>
-        <div class="about-copy reveal"><p class="eyebrow"><span>03 /</span> <span data-i18n="aboutLabel">关于我</span></p><h2 id="about-title" data-i18n="aboutTitle">设计有逻辑，<br>表达有个性。</h2><p data-i18n="aboutBody">你好，我是 DYG，一名探索多种媒介的独立视觉创作者。我相信好的设计始于一个准确的问题，在理性与直觉之间，找到恰到好处的表达。</p><p class="muted" data-i18n="aboutBodyTwo">从品牌的第一印象，到产品的一束光，再到屏幕上的一次交互，我关心细节，更关心设计如何被理解与感受。</p><div class="services"><span data-i18n="servicesLabel">可以一起做的事</span><p data-i18n="services">品牌视觉 / 产品可视化 / 动态影像<br>数字体验 / AI 创意探索</p></div><span class="about-footnote" data-i18n="profileNotice">简介为示例文案，待替换为真实个人资料。</span></div>
+        <div class="about-copy reveal"><p class="eyebrow"><span>06 /</span> <span data-i18n="aboutLabel">关于我</span></p><h2 id="about-title" data-i18n="aboutTitle">设计从一个问题开始。</h2><p data-i18n="aboutBody">我是 DYG，独立视觉设计师。每次开始设计，我都想先弄清楚一件事：当顾客把你的产品和另一款放在一起时，什么会让他们选你？</p><p class="muted" data-i18n="aboutBodyTwo">我会和你一起看顾客的原话、竞品的表达和真实的购买场景，把值得强调的差异做成品牌标志、产品画面和网站。下一次上新时，我们再对照反馈，决定哪些值得沿用，哪些需要重做。</p><div class="services"><span data-i18n="servicesLabel">可以一起做的事</span><p data-i18n="services">品牌定位与视觉识别 / 产品发布与网站设计<br>持续创意支持与效果复盘</p></div><span class="about-footnote" data-i18n="profileNotice">简介为示例文案，待替换为真实个人资料。</span></div>
       </section>
-      <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-top"><p class="eyebrow"><span>04 /</span> <span data-i18n="contactLabel">开始一段合作</span></p><svg class="contact-spark" aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg></div><h2 id="contact-title">HAVE A GOOD<br><em>IDE<span class="kern">A?</span></em> LET’S TALK.</h2><div class="contact-bottom"><div><a id="email-link" class="email-link" href="mailto:hello@example.com">hello@example.com</a><button id="copy-email" class="icon-button" aria-label="复制邮箱"><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button><p class="contact-note" data-i18n="emailNotice">示例邮箱 · 请在发布前替换联系方式</p></div><div class="social-links" id="social-links"></div></div></div></section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-top"><p class="eyebrow"><span>07 /</span> <span data-i18n="contactLabel">聊聊你的品牌</span></p><svg class="contact-spark" aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg></div><h2 id="contact-title">HAVE A GOOD<br><em>IDE<span class="kern">A?</span></em> LET’S TALK.</h2><p class="contact-brief" data-i18n="brief">告诉我你的产品、想触达的顾客和眼下最难解决的问题。也可以直接发来一个产品链接。</p><div class="contact-bottom"><div><a id="email-link" class="email-link" href="mailto:hello@example.com">hello@example.com</a><button id="copy-email" class="icon-button" aria-label="复制邮箱"><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button><p class="contact-note" data-i18n="emailNotice">示例邮箱 · 请在发布前替换联系方式</p></div><div class="social-links" id="social-links"></div></div></div></section>
     </main>
     <footer class="site-footer wrap"><a class="wordmark" href="#home" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a><p>© 2026 DYG. <span data-i18n="footer">以热爱驱动，以设计表达。</span></p><a class="back-top" href="#home" data-i18n="backTop">回到顶部</a></footer>
     <div class="bottom-status"><span><span class="status-square" aria-hidden="true"></span><span data-i18n="status">独立设计 · 多元探索</span></span><span>DYG — <span id="local-time">00:00</span> CST</span><span class="status-right">IDEAS NEVER STAND STILL.</span></div>
   </div>
   <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-summary">
     <div class="dialog-top"><a class="wordmark" href="#home" id="dialog-home" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a><span id="dialog-position"></span><button id="dialog-close" class="icon-button" aria-label="关闭项目"><svg aria-hidden="true"><use href="assets/icons.svg#close"></use></svg></button></div>
-    <div class="dialog-layout"><div class="dialog-visual"><div id="gallery-stage" class="gallery-stage"></div><div class="gallery-controls"><button class="icon-button" id="gallery-prev" aria-label="上一张"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-left"></use></svg></button><span id="gallery-counter" aria-live="polite"></span><button id="zoom-image" class="icon-button" aria-label="放大图片" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#zoom"></use></svg></button><button class="icon-button" id="gallery-next" aria-label="下一张"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg></button></div><div id="gallery-thumbnails" class="gallery-thumbnails"></div><p class="gallery-hint" data-i18n="galleryHint">左右键切换画面 · 滑动浏览 · 点击放大</p></div><div class="dialog-copy"><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-demo" class="demo-badge" data-i18n="concept">自主概念 / 演示项目</p><p id="dialog-fallback" class="content-warning" hidden></p><p id="dialog-summary"></p><dl id="dialog-facts"></dl><div class="outcome"><h3 data-i18n="outcome">设计成果</h3><p id="dialog-outcome"></p></div><div id="dialog-links"></div><button class="text-link" id="share-project"><span data-i18n="copyProject">复制项目链接</span><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button></div></div>
+    <div class="dialog-layout"><div class="dialog-visual"><div id="gallery-stage" class="gallery-stage"></div><div class="gallery-controls"><button class="icon-button" id="gallery-prev" aria-label="上一张"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-left"></use></svg></button><span id="gallery-counter" aria-live="polite"></span><button id="zoom-image" class="icon-button" aria-label="放大图片" aria-pressed="false"><svg aria-hidden="true"><use href="assets/icons.svg#zoom"></use></svg></button><button class="icon-button" id="gallery-next" aria-label="下一张"><svg aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg></button></div><div id="gallery-thumbnails" class="gallery-thumbnails"></div><p class="gallery-hint" data-i18n="galleryHint">左右键切换画面 · 滑动浏览 · 点击放大</p></div><div class="dialog-copy"><p id="dialog-category" class="eyebrow"></p><h2 id="dialog-title"></h2><p id="dialog-demo" class="demo-badge" data-i18n="concept">自主概念 · 策略推演</p><p id="dialog-fallback" class="content-warning" hidden></p>
+      <div id="case-intro"></div>
+      <h3 id="decision-label" data-i18n="decision">视觉策略</h3>
+      <p id="dialog-summary"></p>
+      <div class="outcome"><h3 data-i18n="outcome">设计产出</h3><p id="dialog-outcome"></p></div>
+      <div id="case-review"></div>
+      <details class="case-facts"><summary data-i18n="facts">项目资料</summary><dl id="dialog-facts"></dl></details>
+      <a class="pill-button" id="case-inquiry"><span data-i18n="caseInquiry">讨论类似需求</span></a>
+      <div id="dialog-links"></div><button class="text-link" id="share-project"><span data-i18n="copyProject">复制项目链接</span><svg aria-hidden="true"><use href="assets/icons.svg#copy"></use></svg></button></div></div>
     <div class="dialog-bottom"><button id="project-prev" class="text-button" data-i18n="prevProject">上一项目</button><span data-i18n="dialogFooter">每一次探索，都有新的可能。</span><button id="project-next" class="text-button" data-i18n="nextProject">下一项目</button></div>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
