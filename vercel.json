@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "dist",
+  "buildCommand": "npm run local-index",
+  "redirects": [
+    { "source": "/dist/:path*", "destination": "/:path*", "permanent": true }
+  ]
+}

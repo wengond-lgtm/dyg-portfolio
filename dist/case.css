@@ -1,0 +1,37 @@
+.case-page header,.case-page footer,.case-options { display:flex;align-items:center }
+.case-page header,.case-page footer { min-height:5.5rem;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line) }
+.case-page header .text-button { margin-left:auto }
+.case-page .wordmark img { width:1em;height:1em }
+.case-options button { min-width:44px;min-height:44px;font:600 .9375rem var(--grotesk) }
+.case-options #theme-toggle { font-size:1.6rem }
+.case-meta { margin:clamp(2rem,4vw,5rem) 0 1rem;font-size:1rem;color:var(--muted);text-wrap:balance }
+.case-page h1 { font:700 clamp(2.1rem,5vw,5.6rem)/1.12 var(--grotesk);letter-spacing:-.046em;text-wrap:balance }
+.case-body { margin:clamp(2rem,4vw,5rem) 0 var(--space);display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(2rem,5vw,6rem);align-items:start }
+.case-media { display:grid;gap:1.25rem }
+.case-media :is(img,video) { display:block;width:100%;height:auto;border-radius:var(--radius);background:var(--surface) }
+.case-media video { aspect-ratio:16/9 }
+.case-text { line-height:1.85;overflow-wrap:anywhere }
+.case-text>h2 { font:600 clamp(1.4rem,2.1vw,2.6rem)/1.36 var(--grotesk);letter-spacing:-.02em;margin-bottom:1.6rem }
+.case-text section { border-top:1px solid var(--line);padding:1.1rem 0 }
+.case-text section h2 { font:600 1.1rem/1.6 var(--grotesk);margin-bottom:.45rem }
+.case-text p,.case-text small,.case-text dt { color:var(--muted) }
+.case-text dl { display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;margin:1.5rem 0;border-block:1px solid var(--line);padding-block:1.5rem }
+.case-page footer { border-top:1px solid var(--line);border-bottom:none }
+.case-page footer a { display:flex;align-items:center;min-height:44px }
+.case-page footer a:last-child { display:block;text-align:right;padding:.65rem 0;font-weight:600 }
+.case-page footer a:last-child:hover { text-decoration:underline }
+@media(min-width:901px) {
+  .case-media:has(>:only-child) { position:sticky;top:2rem }
+  .case-media img:only-child { max-height:90vh;object-fit:contain }
+}
+@media(max-width:900px) {
+  .case-body { grid-template-columns:1fr }
+  .case-page header { min-height:4.5rem;gap:.5rem }
+  .case-page footer { padding:1rem 0;flex-direction:column-reverse;align-items:start;gap:0 }
+  .case-page footer a:last-child { text-align:left }
+}
+@media(max-width:480px) {
+  .case-page .wordmark { font-size:1.5rem }
+  .case-page header .text-button { font-size:.875rem }
+  .case-meta { font-size:.9rem }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => { let theme, lang; try { theme = localStorage.getItem('dyg-theme'); lang = localStorage.getItem('dyg-lang'); } catch {} document.documentElement.dataset.theme = /^(light|dark)$/.test(theme) ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN'; })();
+  </script>
+  <title data-en="PULSE — Everything in motion | Motion &amp; Video | DYG.">PULSE — 律动之间 | 动态影像 | DYG.</title>
+  <meta name="description" content="静音播放四秒，品牌还能被认出来吗？ 用层叠细线构成旋转体，让轮廓随节奏收放。橙红渐变和旋转方向保持一致，便于截取静帧。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="PULSE — 律动之间 | 动态影像 | DYG.">
+  <meta property="og:description" content="静音播放四秒，品牌还能被认出来吗？ 用层叠细线构成旋转体，让轮廓随节奏收放。橙红渐变和旋转方向保持一致，便于截取静帧。">
+  <link rel="canonical" href="https://www.dingyunguang.com/cases/pulse-motion.html">
+  <meta property="og:url" content="https://www.dingyunguang.com/cases/pulse-motion.html">
+  <meta property="og:image" content="https://www.dingyunguang.com/assets/pulse.webp">
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../case.css">
+  <script defer src="../case.js"></script>
+</head>
+<body class="wrap case-page">
+  <header>
+    <a class="wordmark" href="../index.html" data-home><img src="../assets/favicon.svg" width="32" height="32" alt="">DYG.</a>
+    <a class="text-button" href="../index.html#work" data-home><span data-en="All cases">全部案例</span></a>
+    <div class="case-options" hidden>
+      <button id="language-toggle" aria-label="Switch to English">EN</button>
+      <button id="theme-toggle" class="icon-button" aria-label="切换深色主题"></button>
+    </div>
+  </header>
+  <main>
+    <div class="case-meta"><span data-en="Motion &amp; Video">动态影像</span> · 2026 · <span data-en="Self-initiated concept study">自主概念 · 策略推演</span></div>
+    <h1 data-en="PULSE — Everything in motion">PULSE — 律动之间</h1>
+    <div class="case-body">
+      <div class="case-media">
+      <video controls playsinline preload="none" poster="../assets/pulse.webp" src="../assets/pulse.mp4"></video>
+      <img src="../assets/pulse.webp" width="1400" height="1000" alt="深色背景上橙色旋转曲线构成的抽象动态雕塑" data-alt-en="An abstract rotating sculpture of orange curves against a dark background" fetchpriority="high">
+      <img src="../assets/pulse-detail.webp" width="1400" height="1000" alt="深色背景上橙色旋转曲线构成的抽象动态雕塑" data-alt-en="An abstract rotating sculpture of orange curves against a dark background" loading="lazy">
+      </div>
+      <div class="case-text">
+      <h2 data-en="Can a brand be recognised in four silent seconds?">静音播放四秒，品牌还能被认出来吗？</h2>
+      <section><h2 data-en="Customer hypothesis">顾客需求假设</h2><p data-en="Viewers watching silently may catch only part of the clip. A repeated motion might register before an end title.">在静音浏览的场景里，观众可能只看到片段的一部分。旋转轨迹有机会比片尾署名更早被认出。</p></section>
+      <section><h2 data-en="Positioning">定位方向</h2><p data-en="Give PULSE a motion signature that can return in each release.">为 PULSE 设计能在每次发布中重复使用的动态签名。</p></section>
+      <section><h2 data-en="Visual direction">视觉策略</h2><p data-en="Layered curves expand and contract in a consistent direction. The orange-red gradient links moving footage to extracted stills.">用层叠细线构成旋转体，让轮廓随节奏收放。橙红渐变和旋转方向保持一致，便于截取静帧。</p></section>
+      <section><h2 data-en="Design output">设计产出</h2><p data-en="A four-second silent loop and two stills.">一段四秒无声循环影片和两幅静帧。</p></section>
+      <section><h2 data-en="How to evaluate">如何验证</h2><p data-en="Compare silent brand recognition against a simple fade-in. Track production time for each content change.">分别展示带动态签名和普通淡入的短片，比较静音条件下的品牌辨认率，并记录每次替换内容的制作工时。</p></section>
+      <section><h2 data-en="Next iteration">下一轮怎么改</h2><p data-en="Apply the motion to two launch clips and identify reusable keyframes and product-specific changes.">把同一动作套用到两支新品短片，检查哪些关键帧可复用，哪些需要按产品重画。</p></section>
+      <small data-en="Proposed evaluation, with no measured results yet.">以下为验证方案，暂无实测数据。</small>
+      <dl><dt><span data-en="Client">委托方</span></dt><dd><span data-en="Self-initiated concept (demo)">自主概念（演示）</span></dd><dt><span data-en="Role">职责</span></dt><dd><span data-en="Motion concept / Procedural animation">动态概念 / 程序动画</span></dd><dt><span data-en="Tools">工具</span></dt><dd>Python / FFmpeg</dd></dl>
+
+      <a class="explore-link" href="../index.html#contact" data-home><span data-en="Discuss a similar project">讨论类似需求</span></a>
+      </div>
+    </div>
+  </main>
+  <footer><a class="text-button" href="../index.html#work" data-home><span data-en="All cases">全部案例</span></a>
+    <a href="still-digital.html"><span data-en="Next project">下一项目</span> · <span data-en="STILL — A quieter kind of living">STILL — 留一点空间</span></a></footer>
+</body>
+</html>

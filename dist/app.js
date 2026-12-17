@@ -14,6 +14,7 @@ const t = key => messages[lang][key] ?? messages.en[key] ?? key;
 const local = value => localized(value, lang, () => { missingTranslation = true; });
 const assetBase = window.__ASSET_BASE__ || '';
 const asset = path => assetBase + path;
+const casePath = p => asset('cases/' + encodeURIComponent(p.slug) + '.html');
 const persist = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 const pad = n => String(n).padStart(2, '0');
 const sprite = window.__PORTFOLIO_DATA__ ? '' : 'assets/icons.svg';
@@ -225,6 +226,7 @@ function renderCaseStudy(p) {
 }
 
 function renderProfile() {
+  if (!Object.keys(profile).length) return;
   const withLineBreaks = value => esc(value).replace(/\r\n?|\n|\\n/g, '<br>');
   const email = profile.email || 'hello@example.com';
   $('#email-link').textContent = email; $('#email-link').href = profile.email ? enquiryLink() : 'mailto:' + email;
@@ -281,7 +283,7 @@ async function renderProjects(animate=true) {
     const question = p.strategy?.question ? local(p.strategy.question) : '';
     const cover = safeUrl(p.cover,{local:true}) || asset('assets/og.webp');
     return `<article class="project-card reveal" data-kind="${esc(p.category)}">
-      <button class="card-button" data-project="${esc(p.slug)}" aria-label="${t('openProject')}: ${esc(name)}">
+      <a class="card-button" href="${casePath(p)}" data-project="${esc(p.slug)}" aria-haspopup="dialog" aria-label="${t('openProject')}: ${esc(name)}">
         <div class="project-image">
           <img src="${esc(cover)}"${p.coverSmall ? ` srcset="${esc(p.coverSmall)} 640w, ${esc(cover)} 1400w" sizes="(max-width:700px) 92vw, (min-width:1700px) 890px, 52vw"`:''} width="${p.coverWidth||1400}" height="${p.coverHeight||1000}" alt="${esc(local(p.coverAlt || p.title))}" loading="lazy" decoding="async">
           <span class="card-hover-title">${esc(name)} · ${esc(cat)} · ${esc(p.year)}</span>
@@ -296,7 +298,7 @@ async function renderProjects(animate=true) {
           </div>
           <span class="card-year">${esc(p.year)}</span>
         </div>
-      </button>
+      </a>
     </article>`;
   }).join('');
   grid.setAttribute('aria-busy','false'); grid.classList.remove('filtering');
@@ -322,6 +324,10 @@ $('#view-all').addEventListener('click',async () => {
 });
 $('#main').addEventListener('click',e=>{
   const b=e.target.closest('[data-project]');if(!b)return;
+  if (b.matches('a')) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !projects.length) return;
+    e.preventDefault();
+  }
   returnFocus = b;
   dialogSequence = b.closest('#project-grid') ? visibleProjects.slice() : projects.slice();
   history.pushState({dygDialog:true},'',`#project/${encodeURIComponent(b.dataset.project)}`);syncHash();
@@ -363,6 +369,7 @@ function renderDialog() {
   $('#dialog-facts').innerHTML=[['year',p.year],['client',local(p.client)],['role',local(p.role)],['tools',p.tools.join(' / ')]].map(([key,value])=>`<dt>${t(key)}</dt><dd>${esc(value)}</dd>`).join('');
   $('#dialog-outcome').textContent=local(p.outcome);
   $('#dialog-links').innerHTML=[['live',p.liveUrl],['caseStudy',p.caseUrl]].filter(([,url])=>safeUrl(url,{local:true})).map(([key,url])=>`<a class="pill-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t(key)}</a>`).join('');
+  if (!p.caseUrl) $('#dialog-links').insertAdjacentHTML('beforeend', `<a class="pill-button" href="${casePath(p)}">${t('caseStudy')}</a>`);
   media=(p.gallery?.length?p.gallery:[{src:p.cover,alt:p.coverAlt}]).map(g=>typeof g==='string'?{src:g,alt:p.title}:g).filter(g=>safeUrl(g.src,{local:true}));
   if(safeUrl(p.videoUrl,{local:true}))media.push({type:'video',src:p.videoUrl,poster:p.poster||p.cover,alt:p.title});
   mediaIndex=Math.min(mediaIndex,Math.max(0,media.length-1));renderMedia();
