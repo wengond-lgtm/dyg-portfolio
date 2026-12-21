@@ -6,6 +6,17 @@
   <script>
     (() => { let theme, lang; try { theme = localStorage.getItem('dyg-theme'); lang = localStorage.getItem('dyg-lang'); } catch {} document.documentElement.dataset.theme = /^(light|dark)$/.test(theme) ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN'; })();
   </script>
+  <script>
+    // Play the brand introduction once per browsing session, only on a fresh homepage visit.
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        if (!sessionStorage.getItem('dyg-intro') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+          sessionStorage.setItem('dyg-intro', 'seen');
+          document.documentElement.dataset.intro = 'play';
+        }
+      } catch {}
+    }
+  </script>
   <title>DYG. — 品牌策略与视觉设计</title>
   <meta name="description" content="我是 DYG，独立视觉设计师。通过品牌定位、产品视觉与网站设计，让顾客看懂选择你的理由。浏览概念案例、设计方法与长期合作方式。">
   <meta name="theme-color" content="#f8f8f5">
@@ -23,6 +34,11 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <div class="opening" aria-hidden="true">
+    <div class="opening-brand">
+      <svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg><span>DYG.</span>
+    </div>
+  </div>
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
   <aside class="side-rail" aria-label="章节导航" hidden>
     <nav>
@@ -36,6 +52,7 @@
     </nav>
   </aside>
   <div class="site-shell" id="home">
+    <div class="header-shell">
     <header class="site-header wrap">
       <a href="#home" class="wordmark" aria-label="DYG home"><svg aria-hidden="true"><use href="assets/icons.svg#asterisk"></use></svg>DYG.</a>
       <nav id="navigation" class="main-nav" aria-label="主导航">
@@ -51,6 +68,7 @@
         <button id="menu-toggle" aria-expanded="false" aria-controls="navigation" class="icon-button menu-toggle" aria-label="导航菜单"><span></span><span></span></button>
       </div>
     </header>
+    </div>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">

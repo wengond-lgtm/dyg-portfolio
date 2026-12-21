@@ -352,12 +352,45 @@ matchMedia('(max-width: 700px)').addEventListener('change', () => toggleMenu(fal
 const rail = $('.side-rail');
 const links = $$('.side-rail a');
 const sections = links.map(a => $(a.hash));
+const headerShell = $('.header-shell');
+const headerLinks = $$('.main-nav a');
+const headerSections = headerLinks.map(a => sections.indexOf($(a.hash)));
+const hero = $('.hero');
+let scrollFrame = 0;
+
+function updateCoverParallax() {
+  if (motion.matches) return;
+  const images = $$('.project-card:is([data-kind="3d"],[data-kind="ai"]) .project-image');
+  const positions = images.map(image => [image, image.getBoundingClientRect()]);
+  for (const [image, bounds] of positions) {
+    if (bounds.bottom < 0 || bounds.top > innerHeight) continue;
+    const center = bounds.top + bounds.height / 2;
+    const progress = Math.max(-1, Math.min(1, 1 - 2 * center / innerHeight));
+    const distance = Math.min(14, bounds.height * .025);
+    image.style.setProperty('--cover-offset', (progress * distance).toFixed(2) + 'px');
+    image.classList.add('parallax-cover');
+  }
+}
+
 function trackSection() {
-  if (dialog.open || innerWidth <= 980) return;
-  const point = innerHeight * .38;
+  scrollFrame = 0;
+  if (dialog.open) return;
+  const headerHeight = headerShell.offsetHeight;
+  const point = Math.max(headerHeight + 20, Math.min(innerHeight * .38, headerHeight + 130));
+  const heroBounds = hero.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, (headerHeight - heroBounds.top) / Math.max(1, heroBounds.height)));
   const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const active = bottom ? sections.length - 1 : sections.findLastIndex(el => el.getBoundingClientRect().top <= point);
-  rail.hidden = active < 0;
+  const active = bottom ? sections.length - 1 : sections.findLastIndex(el => !el.hidden && el.getBoundingClientRect().top <= point);
+  const activeNav = headerSections.findLastIndex(index => index <= active);
+  headerShell.classList.toggle('is-scrolled', scrollY > 8);
+  const maxDepth = innerWidth <= 700 ? 20 : 64;
+  hero.style.setProperty('--hero-depth', (motion.matches ? 0 : progress * maxDepth).toFixed(2) + 'px');
+  headerLinks.forEach((link, index) => {
+    if (index === activeNav && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+    if (index !== activeNav && link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
+  });
+  updateCoverParallax();
+  rail.hidden = active < 0 || innerWidth <= 980;
   if (rail.hidden) return;
   const contact = sections.at(-1).getBoundingClientRect();
   const centers = links.map(a => {
@@ -370,9 +403,37 @@ function trackSection() {
     if (i !== active) a.removeAttribute('aria-current');
   });
 }
-window.addEventListener('scroll', trackSection, {passive:true});
-window.addEventListener('resize', trackSection);
-new ResizeObserver(trackSection).observe($('#main'));
+function scheduleScrollEffects() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(trackSection);
+}
+window.addEventListener('scroll', scheduleScrollEffects, {passive:true});
+window.addEventListener('resize', scheduleScrollEffects);
+motion.addEventListener('change', scheduleScrollEffects);
+new ResizeObserver(scheduleScrollEffects).observe($('#main'));
+scheduleScrollEffects();
+
+// Let the visitor dismiss the decorative opening by interacting with the page.
+if (root.dataset.intro === 'play') {
+  const opening = $('.opening');
+  const listeners = new AbortController();
+  const finishOpening = () => {
+    opening.hidden = true;
+    listeners.abort();
+  };
+  const skipOpening = () => {
+    delete root.dataset.intro;
+    finishOpening();
+  };
+  opening.addEventListener('animationend', event => {
+    if (event.target === opening) finishOpening();
+  }, {signal:listeners.signal});
+  for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown']) {
+    window.addEventListener(type, skipOpening, {passive:true, signal:listeners.signal});
+  }
+  motion.addEventListener('change', skipOpening, {signal:listeners.signal});
+  // The CSS animation may already have finished on a slow connection.
+  if (getComputedStyle(opening).visibility === 'hidden') finishOpening();
+}
 
 let selectedNeed = -1;
 let processStep = 0;
@@ -565,6 +626,7 @@ async function renderProjects(animate=true) {
   $('.work-footer [data-i18n="demoNotice"]').hidden = !visibleProjects.some(p => p.demo);
   $('#project-count').innerHTML = `<span aria-hidden="true">(${pad(visibleProjects.length)})</span><span class="sr-only">${visibleProjects.length} ${t('projects')}</span>`;
   observeReveals();
+  scheduleScrollEffects();
   $('#content-warning').textContent = t('fallback'); $('#content-warning').hidden = !missingTranslation;
   renderFilters();
 }

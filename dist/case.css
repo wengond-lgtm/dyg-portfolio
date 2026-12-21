@@ -1,5 +1,6 @@
 .case-page header,.case-page footer,.case-options { display:flex;align-items:center }
 .case-page header,.case-page footer { min-height:5.5rem;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line) }
+.case-page header { position:sticky;top:0;z-index:10;min-height:var(--header-height);background:var(--bg) }
 .case-page header .text-button { margin-left:auto }
 .case-page .wordmark img { width:1em;height:1em }
 .case-options button { min-width:44px;min-height:44px;font:600 .9375rem var(--grotesk) }
@@ -21,8 +22,8 @@
 .case-page footer a:last-child { display:block;text-align:right;padding:.65rem 0;font-weight:600 }
 .case-page footer a:last-child:hover { text-decoration:underline }
 @media(min-width:901px) {
-  .case-media:has(>:only-child) { position:sticky;top:2rem }
-  .case-media img:only-child { max-height:90vh;object-fit:contain }
+  .case-media:has(>:only-child) { position:sticky;top:calc(var(--header-height) + 1rem) }
+  .case-media img:only-child { max-height:calc(100dvh - var(--header-height) - 2rem);object-fit:contain }
 }
 @media(max-width:900px) {
   .case-body { grid-template-columns:1fr }
