@@ -423,7 +423,7 @@ to{opacity:1;transform:scale(1)}
 @keyframes settle { from { opacity:0;transform:translateY(12px) rotate(7deg) } to { opacity:1;transform:none } }
 .opening { display:none }
 @keyframes opening-exit {
-  0%,48% { clip-path:inset(0) }
+  0%,68% { clip-path:inset(0) }
   99% { visibility:visible }
   100% { clip-path:inset(0 0 100% 0);visibility:hidden }
 }
@@ -443,17 +443,17 @@ to{opacity:1;transform:scale(1)}
   html[data-intro=play] .opening {
     position:fixed;inset:0;z-index:80;display:grid;place-items:center;
     background:var(--accent);color:var(--accent-ink);pointer-events:none;
-    animation:opening-exit 1.12s cubic-bezier(.76,0,.24,1) both;
+    animation:opening-exit 2.4s cubic-bezier(.76,0,.24,1) both;
   }
   .opening-brand { display:flex;align-items:center;gap:.16em;font:700 clamp(4rem,13vw,12rem)/1 var(--sans);letter-spacing:-.085em }
-  .opening-brand svg { width:.88em;height:.88em;animation:opening-mark .56s cubic-bezier(.18,.8,.22,1) both }
-  .opening-brand span { animation:opening-word .5s .06s cubic-bezier(.18,.8,.22,1) both }
+  .opening-brand svg { width:.88em;height:.88em;animation:opening-mark .7s cubic-bezier(.18,.8,.22,1) both }
+  .opening-brand span { animation:opening-word .62s .08s cubic-bezier(.18,.8,.22,1) both }
   html[data-intro=play] .hero-copy { animation:none }
-  html[data-intro=play] .edition { animation:rise .5s .54s both }
-  html[data-intro=play] .hero h1>span { animation:headline-in .7s .58s cubic-bezier(.2,.74,.26,1) both }
-  html[data-intro=play] .hero h1>span+span { animation-delay:.68s }
-  html[data-intro=play] .hero-bottom { animation-delay:.72s }
-  html[data-intro=play] .sculpture { animation-delay:.6s }
+  html[data-intro=play] .edition { animation:rise .5s 1.54s both }
+  html[data-intro=play] .hero h1>span { animation:headline-in .7s 1.58s cubic-bezier(.2,.74,.26,1) both }
+  html[data-intro=play] .hero h1>span+span { animation-delay:1.73s }
+  html[data-intro=play] .hero-bottom { animation-delay:1.82s }
+  html[data-intro=play] .sculpture { animation-delay:1.64s }
   /* Independent translate keeps scroll motion separate from hover and opening transforms. */
   .hero-copy { translate:0 calc(var(--hero-depth, 0px) * -.25) }
   .sculpture { translate:0 var(--hero-depth, 0px) }
